@@ -42,17 +42,44 @@
       },
       {
         "id": "batch-gift",
-        "label": "批量手机号预授权开课",
+        "label": "手机号 / 用户 ID 开通",
         "steps": [
           {
             "id": "er-b2-s2",
             "stepNum": 2,
             "title": "学员列表",
-            "stateLabel": "批量手机号开课弹窗",
+            "stateLabel": "开课弹窗（手机/用户ID/邀请码）",
             "appId": "admin",
             "stateId": "admin-students-gift",
-            "edgeLabelOut": "写入预授权池",
-            "caption": "外部渠道收款后批量粘贴手机号赠课，未注册学员自动进入待认领池"
+            "edgeLabelOut": "国内预授权或海外ID直开",
+            "caption": "按场景选择国内手机号预授权、海外按用户 ID 直开或生成免注册邀请码"
+          }
+        ]
+      },
+      {
+        "id": "overseas-invite",
+        "label": "海外免注册邀请码直通",
+        "steps": [
+          {
+            "id": "er-b3-s2",
+            "stepNum": 2,
+            "title": "海外邀请码 (PC)",
+            "stateLabel": "免注册邀请码列表",
+            "appId": "admin",
+            "stateId": "admin-students-invites",
+            "edgeLabelOut": "发邀请码给海外学员",
+            "caption": "批量生成一次性免注册邀请码与直通链接，支持追踪兑换 ID 与作废"
+          },
+          {
+            "id": "er-b3-s3",
+            "stepNum": 3,
+            "title": "免注册直通 (小程序)",
+            "stateLabel": "海外邀请码免注册上课",
+            "appId": "miniprogram",
+            "stateId": "mini-invite-redeem",
+            "cardAspect": "mobile",
+            "edgeLabelOut": "免注册直接上课",
+            "caption": "海外无国内手机号学员输入邀请码即解锁上课，或复制用户 ID 给班主任直开"
           }
         ]
       }

@@ -293,7 +293,7 @@
                     "openModal": null
                   },
                   "rules": [
-                    "按 5 分钟到课标准与 80% 完课标准统计各节完播与打卡提交率。"
+                    "按 5 分钟到课标准与 80% 完课标准统计各节完播与学习时长（已移除学分体系）。"
                   ],
                   "triggers": [
                     "点击「导出报表」→ 写入右上角异步下载中心"
@@ -393,8 +393,25 @@
                   ]
                 },
                 {
+                  "id": "admin-checkin-ta-stats",
+                  "label": "助教点评数统计",
+                  "tag": "积分核算",
+                  "payload": {
+                    "activeRoute": "checkin-manage",
+                    "managingCourseId": null,
+                    "openModal": "tab-tas"
+                  },
+                  "rules": [
+                    "按每位助教统计有效点评条数、本组待点评数与完成率；删除点评自动扣减计数。",
+                    "后台只记录有效点评个数并支持导出统计表，具体积分由班主任自行核算。"
+                  ],
+                  "triggers": [
+                    "点击「导出点评数统计表」→ 写入异步下载中心"
+                  ]
+                },
+                {
                   "id": "admin-checkin-submissions",
-                  "label": "作业点评与审核列表",
+                  "label": "评论审核与删评治理",
                   "tag": "高频",
                   "payload": {
                     "activeRoute": "checkin-manage",
@@ -402,10 +419,11 @@
                     "openModal": "tab-submissions"
                   },
                   "rules": [
-                    "支持按「只看我负责的学员」「待点评」「敏感词拦截/举报」快捷筛选，支持一键精选置顶与违规隐藏。"
+                    "点评由助教在小程序端完成，后台不做代评或修改点评。",
+                    "班主任可逐条删除任意不当评论（同学互评与助教点评均可删）、设为精选、隐藏或删除违规打卡。"
                   ],
                   "triggers": [
-                    "点击「手机端点评分身」→ 预览助教微信端点评交互"
+                    "点击「删除点评 / 删除」→ 立即移除该条评论并同步扣减助教有效点评统计"
                   ]
                 },
                 {
@@ -435,9 +453,9 @@
             {
               "id": "page-students",
               "routeKey": "user-list",
-              "title": "学员列表与预授权赠课",
+              "title": "学员开课与海外邀请码",
               "sourceFile": "大智慧后台融合版Demo/src/components/modules/StudentModule.tsx",
-              "summary": "批量手机号开课（未注册自动生成预授权待认领）、停课锁权与学员详情查看。",
+              "summary": "支持按场景灵活开课：国内手机号预授权、海外学员按用户 ID 直开、免注册邀请码直通上课与权限锁权。",
               "states": [
                 {
                   "id": "admin-students",
@@ -450,15 +468,15 @@
                     "openModal": null
                   },
                   "rules": [
-                    "顶部区分「全部学员」与「待认领预授权」，方便班主任跟进线下付款未登录学员。"
+                    "统一展示国内注册学员、待认领预授权学员、按用户 ID 开通及海外免注册邀请码直通学员。"
                   ],
                   "triggers": [
-                    "点击「批量赠课/开课」→ 打开手机号批量录入弹窗"
+                    "点击「录入学员开课」→ 按场景选择手机号、用户 ID 或生成免注册邀请码"
                   ]
                 },
                 {
                   "id": "admin-students-gift",
-                  "label": "批量手机号开课弹窗",
+                  "label": "开课弹窗（手机/用户ID/邀请码）",
                   "tag": "高频",
                   "payload": {
                     "activeRoute": "user-list",
@@ -466,10 +484,26 @@
                     "openModal": "gift-course"
                   },
                   "rules": [
-                    "粘贴多个手机号自动校验格式并去重；已注册直接开通，未注册进入预授权池，学员登录后自动到账。"
+                    "同一开课入口支持 3 种场景切换：国内手机号预授权、海外按用户 ID 直接开通（不校验国内手机号）、一键生成免注册邀请码。"
                   ],
                   "triggers": [
-                    "确认开通 → 统计新预授权与已更新数量"
+                    "切换顶部 3 种开通方式 → 演示不同开课场景"
+                  ]
+                },
+                {
+                  "id": "admin-students-invites",
+                  "label": "海外免注册邀请码列表",
+                  "tag": "海外直通",
+                  "payload": {
+                    "activeRoute": "user-list",
+                    "managingCourseId": null,
+                    "openModal": "tab-invites"
+                  },
+                  "rules": [
+                    "管理面向无国内手机号海外学员的一次性免注册邀请码，支持复制直通链接、追踪兑换用户 ID 与作废未使用邀请码。"
+                  ],
+                  "triggers": [
+                    "点击「复制链接」发给海外学员，或点「作废」回收未用邀请码"
                   ]
                 }
               ]
@@ -685,14 +719,57 @@
                     "route": "home",
                     "userRole": "student",
                     "courseId": "c-parenting-1",
-                    "shareOpen": false
+                    "shareOpen": false,
+                    "inviteSheetOpen": false,
+                    "notifySheetOpen": false
                   },
                   "rules": [
+                    "顶部展示「海外免注册邀请码直通」快捷条与「收到助教新点评」未读提醒横幅，红点角标实时同步。",
                     "置顶显示打卡活动与在学课程，整体完成度按 80% 完播口径计算。"
                   ],
                   "triggers": [
-                    "点击课程卡片 → 进入课程详情目录",
-                    "点击打卡卡片 → 进入打卡活动页"
+                    "点击提醒横幅 → 直达被点评的打卡并高亮新点评",
+                    "点击「邀请码直通」→ 免注册输入邀请码上课"
+                  ]
+                },
+                {
+                  "id": "mini-invite-redeem",
+                  "label": "海外邀请码免注册上课",
+                  "tag": "海外免注册",
+                  "payload": {
+                    "route": "home",
+                    "userRole": "student",
+                    "courseId": "c-parenting-1",
+                    "shareOpen": false,
+                    "inviteSheetOpen": true,
+                    "notifySheetOpen": false
+                  },
+                  "rules": [
+                    "海外学员无中国大陆手机号时，输入班主任发放的邀请码即可直接解锁上课，免注册、自动分配平台用户 ID 保存进度。",
+                    "同步支持一键复制平台用户 ID 发给班主任在后台直开课程。"
+                  ],
+                  "triggers": [
+                    "点选示例邀请码 → 点击「直接上课」免注册进入课程目录"
+                  ]
+                },
+                {
+                  "id": "mini-ta-notify",
+                  "label": "收到助教点评提醒",
+                  "tag": "新点评提醒",
+                  "payload": {
+                    "route": "home",
+                    "userRole": "student",
+                    "courseId": "c-parenting-1",
+                    "shareOpen": false,
+                    "inviteSheetOpen": false,
+                    "notifySheetOpen": true
+                  },
+                  "rules": [
+                    "助教发布点评后，学员端自动出现未读红点与站内消息列表（同步微信服务通知）。",
+                    "点击任意一条点评提醒即自动标为已读并跳转对应打卡动态，高亮显示「新点评」卡片。"
+                  ],
+                  "triggers": [
+                    "点击未读消息 → 跳转任务详情并高亮该条助教点评"
                   ]
                 },
                 {
@@ -1083,17 +1160,44 @@
           },
           {
             "id": "batch-gift",
-            "label": "批量手机号预授权开课",
+            "label": "手机号 / 用户 ID 开通",
             "steps": [
               {
                 "id": "er-b2-s2",
                 "stepNum": 2,
                 "title": "学员列表",
-                "stateLabel": "批量手机号开课弹窗",
+                "stateLabel": "开课弹窗（手机/用户ID/邀请码）",
                 "appId": "admin",
                 "stateId": "admin-students-gift",
-                "edgeLabelOut": "写入预授权池",
-                "caption": "外部渠道收款后批量粘贴手机号赠课，未注册学员自动进入待认领池"
+                "edgeLabelOut": "国内预授权或海外ID直开",
+                "caption": "按场景选择国内手机号预授权、海外按用户 ID 直开或生成免注册邀请码"
+              }
+            ]
+          },
+          {
+            "id": "overseas-invite",
+            "label": "海外免注册邀请码直通",
+            "steps": [
+              {
+                "id": "er-b3-s2",
+                "stepNum": 2,
+                "title": "海外邀请码 (PC)",
+                "stateLabel": "免注册邀请码列表",
+                "appId": "admin",
+                "stateId": "admin-students-invites",
+                "edgeLabelOut": "发邀请码给海外学员",
+                "caption": "批量生成一次性免注册邀请码与直通链接，支持追踪兑换 ID 与作废"
+              },
+              {
+                "id": "er-b3-s3",
+                "stepNum": 3,
+                "title": "免注册直通 (小程序)",
+                "stateLabel": "海外邀请码免注册上课",
+                "appId": "miniprogram",
+                "stateId": "mini-invite-redeem",
+                "cardAspect": "mobile",
+                "edgeLabelOut": "免注册直接上课",
+                "caption": "海外无国内手机号学员输入邀请码即解锁上课，或复制用户 ID 给班主任直开"
               }
             ]
           }
@@ -1362,8 +1466,19 @@
           "appId": "miniprogram",
           "stateId": "mini-ta-review",
           "cardAspect": "mobile",
-          "edgeLabelOut": "发布并流转",
-          "caption": "支持 1~5 星评分、快捷评语与设为精选，发布后顶部待评计数实时减 1"
+          "edgeLabelOut": "自动推送学员提醒",
+          "caption": "支持 1~5 星评分与快捷评语，发布后顶部待评计数减 1 并向学员推送提醒"
+        },
+        {
+          "id": "ce6",
+          "stepNum": 6,
+          "title": "学员端提醒 (小程序)",
+          "stateLabel": "收到助教点评提醒",
+          "appId": "miniprogram",
+          "stateId": "mini-ta-notify",
+          "cardAspect": "mobile",
+          "edgeLabelOut": "助教回看或代班",
+          "caption": "学员首页出现未读红点与点评提醒列表，点击直达对应打卡并高亮新点评"
         }
       ],
       "decision": {
@@ -1377,7 +1492,7 @@
             "steps": [
               {
                 "id": "ce-b1-s6",
-                "stepNum": 6,
+                "stepNum": 7,
                 "title": "助教动态 (2组)",
                 "stateLabel": "本组已评回看",
                 "appId": "miniprogram",
@@ -1393,7 +1508,7 @@
             "steps": [
               {
                 "id": "ce-b2-s6",
-                "stepNum": 6,
+                "stepNum": 7,
                 "title": "助教动态 (全班)",
                 "stateLabel": "全班动态（1组+2组）",
                 "appId": "miniprogram",
@@ -1430,11 +1545,11 @@
           "id": "oa2",
           "stepNum": 2,
           "title": "单课学情数据",
-          "stateLabel": "到课/完课明细",
+          "stateLabel": "到课/完课明细（无学分）",
           "appId": "admin",
           "stateId": "admin-course-analytics",
-          "edgeLabelOut": "核查打卡进度",
-          "caption": "按 5 分钟到课与 80% 完播口径统计各节完成率，支持异步导出报表"
+          "edgeLabelOut": "核查打卡任务",
+          "caption": "按 5 分钟到课与 80% 完播口径统计各节完成率与学习时长，已移除学分体系"
         },
         {
           "id": "oa3",
@@ -1443,27 +1558,37 @@
           "stateLabel": "打卡任务列表",
           "appId": "admin",
           "stateId": "admin-checkin-tasks",
-          "edgeLabelOut": "进入点评与审核",
+          "edgeLabelOut": "统计助教点评数",
           "caption": "按周查看各期打卡任务提交数与待点评数，管理关联课程与分组"
         },
         {
           "id": "oa4",
           "stepNum": 4,
-          "title": "打卡作业审核",
-          "stateLabel": "作业点评与敏感词审核",
+          "title": "助教点评数统计",
+          "stateLabel": "有效点评条数统计（算积分）",
           "appId": "admin",
-          "stateId": "admin-checkin-submissions",
-          "edgeLabelOut": "预览手机点评",
-          "caption": "按待点评/敏感词拦截/举报快捷筛选，支持置顶精选与违规隐藏"
+          "stateId": "admin-checkin-ta-stats",
+          "edgeLabelOut": "进入删评治理",
+          "caption": "按助教统计有效点评个数并支持导出，供班主任自行核算积分"
         },
         {
           "id": "oa5",
           "stepNum": 5,
+          "title": "打卡评论治理",
+          "stateLabel": "评论审核与删评治理",
+          "appId": "admin",
+          "stateId": "admin-checkin-submissions",
+          "edgeLabelOut": "预览手机点评",
+          "caption": "后台不做代评/改评；班主任可删除任意不当评论（同学评论与助教点评均可删）"
+        },
+        {
+          "id": "oa6",
+          "stepNum": 6,
           "title": "跨端预览",
           "stateLabel": "助教手机端点评模拟",
           "appId": "admin",
           "stateId": "admin-checkin-mobile-ta",
-          "caption": "PC 后台内嵌手机模拟器演示助教端分权与点评回写效果"
+          "caption": "PC 后台内嵌手机模拟器演示助教端分权与点评流程"
         }
       ]
     }
@@ -1482,11 +1607,11 @@
   "demoStatus": {
     "admin": {
       "ready": true,
-      "sizeKB": 1043.7
+      "sizeKB": 1072
     },
     "miniprogram": {
       "ready": true,
-      "sizeKB": 697.8
+      "sizeKB": 714
     }
   },
   "workbenchRoot": "",

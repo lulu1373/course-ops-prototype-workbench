@@ -155,7 +155,7 @@
               "tag": "数据",
               "payload": { "activeRoute": "course-list", "managingCourseId": "course-1", "courseDetailTab": "analytics", "openModal": null },
               "rules": [
-                "按 5 分钟到课标准与 80% 完课标准统计各节完播与打卡提交率。"
+                "按 5 分钟到课标准与 80% 完课标准统计各节完播与学习时长（已移除学分体系）。"
               ],
               "triggers": ["点击「导出报表」→ 写入右上角异步下载中心"]
             }
@@ -226,14 +226,26 @@
               "triggers": ["保存任务 → 自动同步到学员端小程序与 App"]
             },
             {
+              "id": "admin-checkin-ta-stats",
+              "label": "助教点评数统计",
+              "tag": "积分核算",
+              "payload": { "activeRoute": "checkin-manage", "managingCourseId": null, "openModal": "tab-tas" },
+              "rules": [
+                "按每位助教统计有效点评条数、本组待点评数与完成率；删除点评自动扣减计数。",
+                "后台只记录有效点评个数并支持导出统计表，具体积分由班主任自行核算。"
+              ],
+              "triggers": ["点击「导出点评数统计表」→ 写入异步下载中心"]
+            },
+            {
               "id": "admin-checkin-submissions",
-              "label": "作业点评与审核列表",
+              "label": "评论审核与删评治理",
               "tag": "高频",
               "payload": { "activeRoute": "checkin-manage", "managingCourseId": null, "openModal": "tab-submissions" },
               "rules": [
-                "支持按「只看我负责的学员」「待点评」「敏感词拦截/举报」快捷筛选，支持一键精选置顶与违规隐藏。"
+                "点评由助教在小程序端完成，后台不做代评或修改点评。",
+                "班主任可逐条删除任意不当评论（同学互评与助教点评均可删）、设为精选、隐藏或删除违规打卡。"
               ],
-              "triggers": ["点击「手机端点评分身」→ 预览助教微信端点评交互"]
+              "triggers": ["点击「删除点评 / 删除」→ 立即移除该条评论并同步扣减助教有效点评统计"]
             },
             {
               "id": "admin-checkin-mobile-ta",
@@ -256,9 +268,9 @@
         {
           "id": "page-students",
           "routeKey": "user-list",
-          "title": "学员列表与预授权赠课",
+          "title": "学员开课与海外邀请码",
           "sourceFile": "大智慧后台融合版Demo/src/components/modules/StudentModule.tsx",
-          "summary": "批量手机号开课（未注册自动生成预授权待认领）、停课锁权与学员详情查看。",
+          "summary": "支持按场景灵活开课：国内手机号预授权、海外学员按用户 ID 直开、免注册邀请码直通上课与权限锁权。",
           "states": [
             {
               "id": "admin-students",
@@ -266,19 +278,29 @@
               "tag": "基线",
               "payload": { "activeRoute": "user-list", "managingCourseId": null, "activeSubTab": "all-students", "openModal": null },
               "rules": [
-                "顶部区分「全部学员」与「待认领预授权」，方便班主任跟进线下付款未登录学员。"
+                "统一展示国内注册学员、待认领预授权学员、按用户 ID 开通及海外免注册邀请码直通学员。"
               ],
-              "triggers": ["点击「批量赠课/开课」→ 打开手机号批量录入弹窗"]
+              "triggers": ["点击「录入学员开课」→ 按场景选择手机号、用户 ID 或生成免注册邀请码"]
             },
             {
               "id": "admin-students-gift",
-              "label": "批量手机号开课弹窗",
+              "label": "开课弹窗（手机/用户ID/邀请码）",
               "tag": "高频",
               "payload": { "activeRoute": "user-list", "managingCourseId": null, "openModal": "gift-course" },
               "rules": [
-                "粘贴多个手机号自动校验格式并去重；已注册直接开通，未注册进入预授权池，学员登录后自动到账。"
+                "同一开课入口支持 3 种场景切换：国内手机号预授权、海外按用户 ID 直接开通（不校验国内手机号）、一键生成免注册邀请码。"
               ],
-              "triggers": ["确认开通 → 统计新预授权与已更新数量"]
+              "triggers": ["切换顶部 3 种开通方式 → 演示不同开课场景"]
+            },
+            {
+              "id": "admin-students-invites",
+              "label": "海外免注册邀请码列表",
+              "tag": "海外直通",
+              "payload": { "activeRoute": "user-list", "managingCourseId": null, "openModal": "tab-invites" },
+              "rules": [
+                "管理面向无国内手机号海外学员的一次性免注册邀请码，支持复制直通链接、追踪兑换用户 ID 与作废未使用邀请码。"
+              ],
+              "triggers": ["点击「复制链接」发给海外学员，或点「作废」回收未用邀请码"]
             }
           ]
         },

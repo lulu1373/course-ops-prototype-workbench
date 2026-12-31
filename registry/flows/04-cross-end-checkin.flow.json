@@ -60,8 +60,19 @@
       "appId": "miniprogram",
       "stateId": "mini-ta-review",
       "cardAspect": "mobile",
-      "edgeLabelOut": "发布并流转",
-      "caption": "支持 1~5 星评分、快捷评语与设为精选，发布后顶部待评计数实时减 1"
+      "edgeLabelOut": "自动推送学员提醒",
+      "caption": "支持 1~5 星评分与快捷评语，发布后顶部待评计数减 1 并向学员推送提醒"
+    },
+    {
+      "id": "ce6",
+      "stepNum": 6,
+      "title": "学员端提醒 (小程序)",
+      "stateLabel": "收到助教点评提醒",
+      "appId": "miniprogram",
+      "stateId": "mini-ta-notify",
+      "cardAspect": "mobile",
+      "edgeLabelOut": "助教回看或代班",
+      "caption": "学员首页出现未读红点与点评提醒列表，点击直达对应打卡并高亮新点评"
     }
   ],
   "decision": {
@@ -75,7 +86,7 @@
         "steps": [
           {
             "id": "ce-b1-s6",
-            "stepNum": 6,
+            "stepNum": 7,
             "title": "助教动态 (2组)",
             "stateLabel": "本组已评回看",
             "appId": "miniprogram",
@@ -91,7 +102,7 @@
         "steps": [
           {
             "id": "ce-b2-s6",
-            "stepNum": 6,
+            "stepNum": 7,
             "title": "助教动态 (全班)",
             "stateLabel": "全班动态（1组+2组）",
             "appId": "miniprogram",

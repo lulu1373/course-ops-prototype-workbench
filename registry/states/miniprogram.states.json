@@ -144,11 +144,34 @@
               "id": "mini-home",
               "label": "已购课默认首页",
               "tag": "核心",
-              "payload": { "route": "home", "userRole": "student", "courseId": "c-parenting-1", "shareOpen": false },
+              "payload": { "route": "home", "userRole": "student", "courseId": "c-parenting-1", "shareOpen": false, "inviteSheetOpen": false, "notifySheetOpen": false },
               "rules": [
+                "顶部展示「海外免注册邀请码直通」快捷条与「收到助教新点评」未读提醒横幅，红点角标实时同步。",
                 "置顶显示打卡活动与在学课程，整体完成度按 80% 完播口径计算。"
               ],
-              "triggers": ["点击课程卡片 → 进入课程详情目录", "点击打卡卡片 → 进入打卡活动页"]
+              "triggers": ["点击提醒横幅 → 直达被点评的打卡并高亮新点评", "点击「邀请码直通」→ 免注册输入邀请码上课"]
+            },
+            {
+              "id": "mini-invite-redeem",
+              "label": "海外邀请码免注册上课",
+              "tag": "海外免注册",
+              "payload": { "route": "home", "userRole": "student", "courseId": "c-parenting-1", "shareOpen": false, "inviteSheetOpen": true, "notifySheetOpen": false },
+              "rules": [
+                "海外学员无中国大陆手机号时，输入班主任发放的邀请码即可直接解锁上课，免注册、自动分配平台用户 ID 保存进度。",
+                "同步支持一键复制平台用户 ID 发给班主任在后台直开课程。"
+              ],
+              "triggers": ["点选示例邀请码 → 点击「直接上课」免注册进入课程目录"]
+            },
+            {
+              "id": "mini-ta-notify",
+              "label": "收到助教点评提醒",
+              "tag": "新点评提醒",
+              "payload": { "route": "home", "userRole": "student", "courseId": "c-parenting-1", "shareOpen": false, "inviteSheetOpen": false, "notifySheetOpen": true },
+              "rules": [
+                "助教发布点评后，学员端自动出现未读红点与站内消息列表（同步微信服务通知）。",
+                "点击任意一条点评提醒即自动标为已读并跳转对应打卡动态，高亮显示「新点评」卡片。"
+              ],
+              "triggers": ["点击未读消息 → 跳转任务详情并高亮该条助教点评"]
             },
             {
               "id": "mini-shop",
