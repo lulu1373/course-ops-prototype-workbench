@@ -1,0 +1,1494 @@
+{
+  "apps": [
+    {
+      "id": "admin",
+      "name": "管理后台 · V1.0",
+      "shortName": "PC",
+      "badge": "PC",
+      "accent": "#e11d48",
+      "sourceDir": "大智慧后台融合版Demo",
+      "iframeUrl": "./demos/admin.html",
+      "defaultViewport": "pc",
+      "viewports": [
+        {
+          "id": "pc",
+          "label": "标准桌面 (1240×820)",
+          "width": 1240,
+          "height": 820,
+          "frame": "browser"
+        },
+        {
+          "id": "pc-wide",
+          "label": "宽屏评审 (1440×880)",
+          "width": 1440,
+          "height": 880,
+          "frame": "browser"
+        }
+      ],
+      "description": "课程运营管理后台 V1.0（含小鹅通上传流程优化、批量解锁排期、素材中心、打卡督学与助教点评）"
+    },
+    {
+      "id": "miniprogram",
+      "name": "用户端小程序 · V1.0",
+      "shortName": "小程序",
+      "badge": "Msite",
+      "accent": "#e11d48",
+      "sourceDir": "大智慧用户端小程序Demo",
+      "iframeUrl": "./demos/miniprogram.html",
+      "defaultViewport": "wx-phone",
+      "viewports": [
+        {
+          "id": "wx-phone",
+          "label": "小程序 (412×820)",
+          "width": 412,
+          "height": 820,
+          "frame": "phone"
+        },
+        {
+          "id": "ios-15",
+          "label": "iPhone (393×844)",
+          "width": 393,
+          "height": 844,
+          "frame": "phone"
+        }
+      ],
+      "description": "智慧学院用户端小程序 V1.0（学习首页、课程目录、防拖播放器、结构化打卡日记与同学广场）"
+    }
+  ],
+  "statesByApp": {
+    "admin": {
+      "appId": "admin",
+      "defaultStateId": "admin-course-dir",
+      "modules": [
+        {
+          "id": "course-ops",
+          "title": "课程管理与上传优化",
+          "pages": [
+            {
+              "id": "page-course-list",
+              "routeKey": "course-list",
+              "title": "课程列表",
+              "sourceFile": "大智慧后台融合版Demo/src/components/modules/CourseList.tsx",
+              "summary": "承接全量课程检索、状态筛选、排序调整、开新期复制、新建课程抽屉与渠道推广码。",
+              "states": [
+                {
+                  "id": "admin-course-list",
+                  "label": "默认列表态",
+                  "tag": "基线",
+                  "payload": {
+                    "activeRoute": "course-list",
+                    "managingCourseId": null,
+                    "openModal": null
+                  },
+                  "rules": [
+                    "顶部保留原有 4 列 Element 筛选栏，新增「指定用户/商城隐藏」状态标识。",
+                    "每行操作区直达「章节管理」「复制开新期」「推广分享」三个高频入口。"
+                  ],
+                  "triggers": [
+                    "点击「新建课程」→ 打开右侧 778px 表单抽屉",
+                    "点击「章节管理」→ 进入课程目录与小鹅通优化工作台"
+                  ]
+                },
+                {
+                  "id": "admin-course-create",
+                  "label": "新建课程抽屉",
+                  "tag": "抽屉",
+                  "payload": {
+                    "activeRoute": "course-list",
+                    "managingCourseId": null,
+                    "openModal": "create-course"
+                  },
+                  "rules": [
+                    "对齐小鹅通建课习惯：课程归属端、售卖权限（公开售卖/指定用户）、商城隐藏、有效期模式、定时上下架一屏配齐。",
+                    "保存后可直接跳转「章节管理」继续挂载课时，减少来回翻页。"
+                  ],
+                  "triggers": [
+                    "提交「保存并去加课时」→ 自动跳转该课章节目录"
+                  ]
+                },
+                {
+                  "id": "admin-course-clone",
+                  "label": "复制开新期弹窗",
+                  "tag": "高频",
+                  "payload": {
+                    "activeRoute": "course-list",
+                    "managingCourseId": null,
+                    "openModal": "clone-course"
+                  },
+                  "rules": [
+                    "一键复制原课程全部章节结构与课节关联，自动按新营期偏移解锁排期时间。",
+                    "新课程默认置为「已下架/草稿」，避免误上架。"
+                  ],
+                  "triggers": [
+                    "确认复制 → 列表顶部生成新期次课程"
+                  ]
+                },
+                {
+                  "id": "admin-course-share",
+                  "label": "推广分享弹窗",
+                  "tag": "弹窗",
+                  "payload": {
+                    "activeRoute": "course-list",
+                    "managingCourseId": null,
+                    "openModal": "share-course"
+                  },
+                  "rules": [
+                    "支持自定义渠道后缀生成二维码与小程序路径，用于社群/班主任发链接。"
+                  ],
+                  "triggers": [
+                    "修改渠道参数 → 实时更新推广链接与二维码说明"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "page-course-dir",
+              "routeKey": "course-directory:catalog",
+              "title": "章节目录（上传优化核心）",
+              "sourceFile": "大智慧后台融合版Demo/src/components/modules/CourseDirectory.tsx",
+              "summary": "对标小鹅通改造的核心工作台：一站式批量添加课时、批量设置解锁排期、关联已有打卡、从历史课程复用课时。",
+              "states": [
+                {
+                  "id": "admin-course-dir",
+                  "label": "目录默认态",
+                  "tag": "核心",
+                  "payload": {
+                    "activeRoute": "course-list",
+                    "managingCourseId": "course-1",
+                    "courseDetailTab": "catalog",
+                    "openModal": null
+                  },
+                  "rules": [
+                    "进入章节管理后隐藏多标签栏，顶部切换为课程专属工作条（目录 / 学员 / 学情数据三 Tab）。",
+                    "按「导学独立课节 + 章节分组 + 直播回放 + 作业打卡」展示，每节直观显示解锁时间、防拖策略与显示状态。"
+                  ],
+                  "triggers": [
+                    "点击「批量添加课时」→ 弹出一站式选素材与排期弹窗",
+                    "点击「批量设置解锁」→ 自动全选并打开排期弹窗"
+                  ]
+                },
+                {
+                  "id": "admin-dir-batch-add",
+                  "label": "批量添加课时弹窗",
+                  "tag": "优化重点",
+                  "payload": {
+                    "activeRoute": "course-list",
+                    "managingCourseId": "course-1",
+                    "courseDetailTab": "catalog",
+                    "openModal": "batch-add"
+                  },
+                  "rules": [
+                    "从教学素材库一次勾选多条视频，支持自动清洗文件名作为课节标题、批量指定目标章节与递进解锁日期。",
+                    "将原后台「逐条点开弹窗上传→逐条填标题→逐条设解锁」的 12 步/节压缩为一次性批量提交。"
+                  ],
+                  "triggers": [
+                    "勾选素材 → 预览草稿列表 → 点击「确认批量添加」直接写入目录"
+                  ]
+                },
+                {
+                  "id": "admin-dir-batch-unlock",
+                  "label": "批量解锁排期弹窗",
+                  "tag": "优化重点",
+                  "payload": {
+                    "activeRoute": "course-list",
+                    "managingCourseId": "course-1",
+                    "courseDetailTab": "catalog",
+                    "openModal": "batch-unlock"
+                  },
+                  "rules": [
+                    "支持「统一时间」「按天递增」「按周排期（跳过周末）」三种规则自动计算全部已选课节解锁时间。",
+                    "草稿模式下先预览再统一保存，点击取消完整回滚不污染目录。"
+                  ],
+                  "triggers": [
+                    "生成预览排期 → 应用到草稿 → 点击顶部「保存批量设置」生效"
+                  ]
+                },
+                {
+                  "id": "admin-dir-link-checkin",
+                  "label": "关联已有打卡弹窗",
+                  "tag": "小鹅通对齐",
+                  "payload": {
+                    "activeRoute": "course-list",
+                    "managingCourseId": "course-1",
+                    "courseDetailTab": "catalog",
+                    "openModal": "link-checkin"
+                  },
+                  "rules": [
+                    "直接复用打卡管理中已建好的打卡活动与周作业，自动挂载至课程底部「作业打卡」章。",
+                    "避免班主任在课程目录与打卡后台两处重复建任务。"
+                  ],
+                  "triggers": [
+                    "勾选打卡活动 → 确认关联 → 自动同步到学员端目录"
+                  ]
+                },
+                {
+                  "id": "admin-dir-edit-lesson",
+                  "label": "单课节编辑抽屉",
+                  "tag": "抽屉",
+                  "payload": {
+                    "activeRoute": "course-list",
+                    "managingCourseId": "course-1",
+                    "courseDetailTab": "catalog",
+                    "openModal": "edit-lesson"
+                  },
+                  "rules": [
+                    "支持单独覆写防拖进度条、禁止倍速、1080P、防录屏跑马灯、视频贴片图与试看开关。",
+                    "默认继承课程级防盗设置，覆写后明确标记来源。"
+                  ],
+                  "triggers": [
+                    "调整防盗选项 → 保存后实时反映到列表徽标"
+                  ]
+                },
+                {
+                  "id": "admin-dir-import-course",
+                  "label": "跨课程复用课时弹窗",
+                  "tag": "提效",
+                  "payload": {
+                    "activeRoute": "course-list",
+                    "managingCourseId": "course-1",
+                    "courseDetailTab": "catalog",
+                    "openModal": "import-course"
+                  },
+                  "rules": [
+                    "从历史期次课程中勾选指定课节一键导入当前课程，免重复绑定素材。"
+                  ],
+                  "triggers": [
+                    "选择来源课程 → 勾选课节 → 确认导入"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "page-course-users",
+              "routeKey": "course-directory:users",
+              "title": "课程内学员与数据",
+              "sourceFile": "大智慧后台融合版Demo/src/components/modules/CourseUsersPanel.tsx",
+              "summary": "单课程维度的学员开课名单、有效期延长、学习完课率与课时打卡统计。",
+              "states": [
+                {
+                  "id": "admin-course-users",
+                  "label": "课程学员名单",
+                  "tag": "运营",
+                  "payload": {
+                    "activeRoute": "course-list",
+                    "managingCourseId": "course-1",
+                    "courseDetailTab": "users",
+                    "openModal": null
+                  },
+                  "rules": [
+                    "展示本课所有已开通与待认领学员，支持批量延长有效期、锁定/解锁权限。"
+                  ],
+                  "triggers": [
+                    "勾选学员 → 批量延期 / 导出名单"
+                  ]
+                },
+                {
+                  "id": "admin-course-analytics",
+                  "label": "单课学情数据",
+                  "tag": "数据",
+                  "payload": {
+                    "activeRoute": "course-list",
+                    "managingCourseId": "course-1",
+                    "courseDetailTab": "analytics",
+                    "openModal": null
+                  },
+                  "rules": [
+                    "按 5 分钟到课标准与 80% 完课标准统计各节完播与打卡提交率。"
+                  ],
+                  "triggers": [
+                    "点击「导出报表」→ 写入右上角异步下载中心"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "page-materials",
+              "routeKey": "teaching-materials",
+              "title": "教学素材中心",
+              "sourceFile": "大智慧后台融合版Demo/src/components/modules/MaterialCenter.tsx",
+              "summary": "视频/图片两级分组管理、批量多文件上传队列、引用关系查验与防误删拦截。",
+              "states": [
+                {
+                  "id": "admin-materials",
+                  "label": "视频素材库默认态",
+                  "tag": "基线",
+                  "payload": {
+                    "activeRoute": "teaching-materials",
+                    "managingCourseId": null,
+                    "activeSubTab": "video",
+                    "openModal": null
+                  },
+                  "rules": [
+                    "左侧支持两级目录树（如 亲子课 → 一阶段/二阶段），顶部展示存储空间配额。",
+                    "删除被引用的视频时自动拦截并列出引用课程清单，防止误删导致线上黑屏。"
+                  ],
+                  "triggers": [
+                    "点击「上传视频」→ 打开批量队列弹窗",
+                    "点击「引用查看」→ 核查已挂课程"
+                  ]
+                },
+                {
+                  "id": "admin-materials-upload",
+                  "label": "批量上传视频队列弹窗",
+                  "tag": "优化重点",
+                  "payload": {
+                    "activeRoute": "teaching-materials",
+                    "managingCourseId": null,
+                    "activeSubTab": "video",
+                    "openModal": "upload-video"
+                  },
+                  "rules": [
+                    "对齐小鹅通批量上传体验：单次队列最多 100 个文件 / 5GB，支持指定目标分组、暂停/继续与转码完成入库。"
+                  ],
+                  "triggers": [
+                    "点击「开始上传」→ 演示进度推进与转码入库"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkin-ta",
+          "title": "打卡督学与助教点评",
+          "pages": [
+            {
+              "id": "page-checkin",
+              "routeKey": "checkin-manage",
+              "title": "打卡活动与作业点评",
+              "sourceFile": "大智慧后台融合版Demo/src/components/modules/CheckinModule.tsx",
+              "summary": "打卡任务配置、结构化作业模板、敏感词拦截审核、分组助教管理与手机端助教点评模拟。",
+              "states": [
+                {
+                  "id": "admin-checkin-tasks",
+                  "label": "打卡任务列表",
+                  "tag": "基线",
+                  "payload": {
+                    "activeRoute": "checkin-manage",
+                    "managingCourseId": null,
+                    "openModal": "tab-tasks"
+                  },
+                  "rules": [
+                    "按活动切换查看各周打卡任务，直观展示已提交数与待点评数。"
+                  ],
+                  "triggers": [
+                    "点击「新建打卡任务」→ 打开结构化表单抽屉"
+                  ]
+                },
+                {
+                  "id": "admin-checkin-create-task",
+                  "label": "新建结构化打卡抽屉",
+                  "tag": "抽屉",
+                  "payload": {
+                    "activeRoute": "checkin-manage",
+                    "managingCourseId": null,
+                    "openModal": "create-assignment"
+                  },
+                  "rules": [
+                    "支持「结构化分段填写（①原来互动/②这次改变/③孩子回应/④我的复盘）」与「自由书写」两种模式。",
+                    "默认勾选「自动挂载至关联课程底部章节」，打通教务配置。"
+                  ],
+                  "triggers": [
+                    "保存任务 → 自动同步到学员端小程序与 App"
+                  ]
+                },
+                {
+                  "id": "admin-checkin-submissions",
+                  "label": "作业点评与审核列表",
+                  "tag": "高频",
+                  "payload": {
+                    "activeRoute": "checkin-manage",
+                    "managingCourseId": null,
+                    "openModal": "tab-submissions"
+                  },
+                  "rules": [
+                    "支持按「只看我负责的学员」「待点评」「敏感词拦截/举报」快捷筛选，支持一键精选置顶与违规隐藏。"
+                  ],
+                  "triggers": [
+                    "点击「手机端点评分身」→ 预览助教微信端点评交互"
+                  ]
+                },
+                {
+                  "id": "admin-checkin-mobile-ta",
+                  "label": "助教手机端点评模拟",
+                  "tag": "跨端预览",
+                  "payload": {
+                    "activeRoute": "checkin-manage",
+                    "managingCourseId": null,
+                    "openModal": "mobile-ta-preview"
+                  },
+                  "rules": [
+                    "班主任与助教平时多在手机上点评作业，提供内嵌手机模拟器直接演示语音/快捷评语与星级打分。"
+                  ],
+                  "triggers": [
+                    "在手机框中提交点评 → 实时回写后台列表状态"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "student-order",
+          "title": "学员开课、订单与数据",
+          "pages": [
+            {
+              "id": "page-students",
+              "routeKey": "user-list",
+              "title": "学员列表与预授权赠课",
+              "sourceFile": "大智慧后台融合版Demo/src/components/modules/StudentModule.tsx",
+              "summary": "批量手机号开课（未注册自动生成预授权待认领）、停课锁权与学员详情查看。",
+              "states": [
+                {
+                  "id": "admin-students",
+                  "label": "全部学员列表",
+                  "tag": "基线",
+                  "payload": {
+                    "activeRoute": "user-list",
+                    "managingCourseId": null,
+                    "activeSubTab": "all-students",
+                    "openModal": null
+                  },
+                  "rules": [
+                    "顶部区分「全部学员」与「待认领预授权」，方便班主任跟进线下付款未登录学员。"
+                  ],
+                  "triggers": [
+                    "点击「批量赠课/开课」→ 打开手机号批量录入弹窗"
+                  ]
+                },
+                {
+                  "id": "admin-students-gift",
+                  "label": "批量手机号开课弹窗",
+                  "tag": "高频",
+                  "payload": {
+                    "activeRoute": "user-list",
+                    "managingCourseId": null,
+                    "openModal": "gift-course"
+                  },
+                  "rules": [
+                    "粘贴多个手机号自动校验格式并去重；已注册直接开通，未注册进入预授权池，学员登录后自动到账。"
+                  ],
+                  "triggers": [
+                    "确认开通 → 统计新预授权与已更新数量"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "page-orders",
+              "routeKey": "order-detail",
+              "title": "订单明细与退款",
+              "sourceFile": "大智慧后台融合版Demo/src/components/modules/OrderModule.tsx",
+              "summary": "订单检索、全额/部分退款操作以及退款后课程权限自动回收联动。",
+              "states": [
+                {
+                  "id": "admin-orders",
+                  "label": "订单明细列表",
+                  "tag": "基线",
+                  "payload": {
+                    "activeRoute": "order-detail",
+                    "managingCourseId": null,
+                    "openModal": null
+                  },
+                  "rules": [
+                    "执行全额退款后自动回收该订单关联课程权限，并记入操作审计日志。"
+                  ],
+                  "triggers": [
+                    "点击「退款」→ 触发权限回收联动演示"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "page-course-data",
+              "routeKey": "course-data",
+              "title": "全域课程数据中心",
+              "sourceFile": "大智慧后台融合版Demo/src/components/modules/CourseDataHub.tsx",
+              "summary": "跨课程总览到课率、完课率与打卡参与情况。",
+              "states": [
+                {
+                  "id": "admin-course-data",
+                  "label": "数据总览",
+                  "tag": "数据",
+                  "payload": {
+                    "activeRoute": "course-data",
+                    "managingCourseId": null,
+                    "openModal": null
+                  },
+                  "rules": [
+                    "集中查看各营期课程完播、到课与作业完成趋势。"
+                  ],
+                  "triggers": [
+                    "切换课程维度查看对应学情面板"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "miniprogram": {
+      "appId": "miniprogram",
+      "defaultStateId": "mini-ta-activity",
+      "modules": [
+        {
+          "id": "mini-ta-module",
+          "title": "助教端点评（免筛选直达本组）",
+          "pages": [
+            {
+              "id": "mini-page-ta-activity",
+              "routeKey": "ta-checkin",
+              "title": "助教打卡动态与点评页",
+              "sourceFile": "大智慧用户端小程序Demo/src/components/TaCheckinActivityPage.tsx",
+              "summary": "后台已绑定「助教 ↔ 负责分组」，助教进入小程序默认自动定位「待我点评（2组）」，省去小鹅通每次手动开 4 维筛选抽屉挑分组的步骤；保留顶部轻量胶囊支持回看已评与代班切全班。",
+              "states": [
+                {
+                  "id": "mini-ta-activity",
+                  "label": "待我点评（默认自动定位2组）",
+                  "tag": "核心",
+                  "payload": {
+                    "route": "ta-checkin",
+                    "userRole": "ta",
+                    "taQuickTab": "pending-mine",
+                    "taReviewEntryId": null,
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "后台匹配助教手机号自动定位其负责的「2组」并默认选中「待我点评(N)」，0 次点击筛选即可直接逐条点评。",
+                    "仅授权助教在每条动态右下角显示第 3 个「助教专属点评图标」（人像+批改纸轮廓），普通学员视角自动隐藏。"
+                  ],
+                  "triggers": [
+                    "点击右下角第 3 个助教图标 → 弹出官方星级点评底栏",
+                    "点击顶部「本组已评」或「全班动态」胶囊 → 1 步切换视图"
+                  ]
+                },
+                {
+                  "id": "mini-ta-done",
+                  "label": "本组已评回看（2组）",
+                  "tag": "回看",
+                  "payload": {
+                    "route": "ta-checkin",
+                    "userRole": "ta",
+                    "taQuickTab": "done-mine",
+                    "taReviewEntryId": null,
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "展示本组已完成点评的学员动态与官方点评卡片，支持点击「编辑」补充修改评语。"
+                  ],
+                  "triggers": [
+                    "点击官方点评卡片右上角「编辑」→ 修改星级或评语"
+                  ]
+                },
+                {
+                  "id": "mini-ta-all",
+                  "label": "全班动态（代班/抽查）",
+                  "tag": "协作兜底",
+                  "payload": {
+                    "route": "ta-checkin",
+                    "userRole": "ta",
+                    "taQuickTab": "all-class",
+                    "taReviewEntryId": null,
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "当助教请假代班或班主任手机抽查全班作业时，点一下「全班动态」即可查看 1组/2组 全部打卡记录。"
+                  ],
+                  "triggers": [
+                    "切回「待我点评」→ 立即回到本组待办清单"
+                  ]
+                },
+                {
+                  "id": "mini-ta-review",
+                  "label": "助教官方星级点评弹层",
+                  "tag": "点评",
+                  "payload": {
+                    "route": "ta-checkin",
+                    "userRole": "ta",
+                    "taQuickTab": "pending-mine",
+                    "taReviewEntryId": "sub-2",
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "支持 1~5 星评价、常用评语一键填入、自定义评语输入与「同时设为精选日记」开关。",
+                    "发布后该条自动从未点评待办流转至「本组已评」，顶部计数实时刷新。"
+                  ],
+                  "triggers": [
+                    "点击「发布官方点评」→ 待我点评减 1、本组已评加 1"
+                  ]
+                },
+                {
+                  "id": "mini-student-activity",
+                  "label": "普通学员同页对照（无点评图标）",
+                  "tag": "分权对比",
+                  "payload": {
+                    "route": "ta-checkin",
+                    "userRole": "student",
+                    "taQuickTab": "all-class",
+                    "taReviewEntryId": null,
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "同一打卡活动页在普通学员视角下自动隐藏顶部助教快捷胶囊、分组标及右下角第 3 个助教点评图标，只保留点赞与普通互动评论。"
+                  ],
+                  "triggers": [
+                    "切回「待我点评」可直观对照分权差异"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "mini-page-ta-home",
+              "routeKey": "home",
+              "title": "助教首页直达入口（M01）",
+              "sourceFile": "大智慧用户端小程序Demo/src/components/HomeAndMinePages.tsx",
+              "summary": "助教不登 PC 后台，打开小程序首页即见带「助教待评 N（本组）」提示的打卡活动卡片，点击直达本组待评列表。",
+              "states": [
+                {
+                  "id": "mini-ta-home",
+                  "label": "助教首页入口（M01）",
+                  "tag": "入口",
+                  "payload": {
+                    "route": "home",
+                    "userRole": "ta",
+                    "courseId": "c-parenting-1",
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "自动匹配后台绑定的助教手机号与负责分组，首页打卡卡片直接显示本组待评数。"
+                  ],
+                  "triggers": [
+                    "点击顶部打卡活动卡 → 直达「待我点评（2组）」"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mini-learn",
+          "title": "学员学习与选课入口",
+          "pages": [
+            {
+              "id": "mini-page-home",
+              "routeKey": "home",
+              "title": "学员学习首页",
+              "sourceFile": "大智慧用户端小程序Demo/src/components/HomeAndMinePages.tsx",
+              "summary": "已购课程卡片、上次学习进度续播入口、当前营期待完成打卡提醒。",
+              "states": [
+                {
+                  "id": "mini-home",
+                  "label": "已购课默认首页",
+                  "tag": "核心",
+                  "payload": {
+                    "route": "home",
+                    "userRole": "student",
+                    "courseId": "c-parenting-1",
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "置顶显示打卡活动与在学课程，整体完成度按 80% 完播口径计算。"
+                  ],
+                  "triggers": [
+                    "点击课程卡片 → 进入课程详情目录",
+                    "点击打卡卡片 → 进入打卡活动页"
+                  ]
+                },
+                {
+                  "id": "mini-shop",
+                  "label": "选课商城页",
+                  "tag": "商城",
+                  "payload": {
+                    "route": "shop",
+                    "userRole": "student",
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "仅展示公开售卖课程；后台开启「商城隐藏」的指定用户课程不会出现在此列表。"
+                  ],
+                  "triggers": [
+                    "点击课程 → 进入课程详情页"
+                  ]
+                },
+                {
+                  "id": "mini-mine",
+                  "label": "我的个人中心",
+                  "tag": "个人",
+                  "payload": {
+                    "route": "mine",
+                    "userRole": "ta",
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "支持查看我的课程有效期与在小程序内手动切换「普通学员 / 授权助教」身份视角。"
+                  ],
+                  "triggers": [
+                    "点击身份切换 → 演示同页分权效果"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "mini-page-course",
+              "routeKey": "course",
+              "title": "课程详情与目录",
+              "sourceFile": "大智慧用户端小程序Demo/src/components/CourseDetailPage.tsx",
+              "summary": "展示导学课、章节折叠目录、定时未解锁课节锁图标、上次学习定位与分享弹层。",
+              "states": [
+                {
+                  "id": "mini-course",
+                  "label": "章节目录展开态",
+                  "tag": "核心",
+                  "payload": {
+                    "route": "course",
+                    "userRole": "student",
+                    "courseId": "c-parenting-1",
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "自动标记「上次学到」课节；未到解锁时间的课节显示锁图标和倒计时解锁日期。",
+                    "底部「作业打卡」章节直接承接后台挂载的周打卡任务。"
+                  ],
+                  "triggers": [
+                    "点击已解锁视频 → 进入播放器",
+                    "点击打卡课节 → 进入打卡详情"
+                  ]
+                },
+                {
+                  "id": "mini-course-share",
+                  "label": "微信分享底栏弹层",
+                  "tag": "弹层",
+                  "payload": {
+                    "route": "course",
+                    "userRole": "student",
+                    "courseId": "c-parenting-1",
+                    "shareOpen": true
+                  },
+                  "rules": [
+                    "支持生成海报或转发给微信好友。"
+                  ],
+                  "triggers": [
+                    "点击蒙层或取消 → 关闭分享面板"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "mini-page-player",
+              "routeKey": "player",
+              "title": "视频播放页（防盗与心跳）",
+              "sourceFile": "大智慧用户端小程序Demo/src/components/VideoPlayerPage.tsx",
+              "summary": "模拟首次防拖动进度条、防录屏跑马灯水印、1080P 清晰度切换与学情心跳上报。",
+              "states": [
+                {
+                  "id": "mini-player",
+                  "label": "防拖播放与跑马灯态",
+                  "tag": "核心",
+                  "payload": {
+                    "route": "player",
+                    "userRole": "student",
+                    "courseId": "c-parenting-1",
+                    "lessonId": "l-02",
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "未完播前拖动未看区域会被拦截提示；视频画面飘动学员姓名/手机号防录屏跑马灯。",
+                    "播放进度达到 80% 自动标记完课，并同步更新课程进度条。"
+                  ],
+                  "triggers": [
+                    "拖动进度条 → 触发防拖动校验提示",
+                    "点击目录切节 → 切换当前课节"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mini-checkin",
+          "title": "单任务打卡与历史作业兼容",
+          "pages": [
+            {
+              "id": "mini-page-checkin",
+              "routeKey": "checkin",
+              "title": "单周任务详情与提交页",
+              "sourceFile": "大智慧用户端小程序Demo/src/components/CheckinPages.tsx",
+              "summary": "查看作业要求与范例、浏览同学打卡、提交结构化或自由书写日记，助教视角同样可直接点击右下角图标点评。",
+              "states": [
+                {
+                  "id": "mini-checkin",
+                  "label": "结构化打卡详情",
+                  "tag": "核心",
+                  "payload": {
+                    "route": "checkin",
+                    "userRole": "student",
+                    "checkinId": "ck-w1",
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "展示后台配置的结构化四步指引与优秀范例，精选日记与助教点评置顶高亮。",
+                    "评论区内置敏感词实时拦截。"
+                  ],
+                  "triggers": [
+                    "点击「去打卡/发表日记」→ 进入结构化提交页"
+                  ]
+                },
+                {
+                  "id": "mini-checkin-submit",
+                  "label": "发表结构化日记页",
+                  "tag": "表单",
+                  "payload": {
+                    "route": "checkin-submit",
+                    "userRole": "student",
+                    "checkinId": "ck-w1",
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "按后台配置的自定义字段分段填写，支持选择「全班可见」或「仅管理员/助教可见」。"
+                  ],
+                  "triggers": [
+                    "点击发表 → 返回动态页并实时展示"
+                  ]
+                },
+                {
+                  "id": "mini-checkin-free",
+                  "label": "自由书写打卡模式",
+                  "tag": "模式对比",
+                  "payload": {
+                    "route": "checkin",
+                    "userRole": "student",
+                    "checkinId": "ck-w2",
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "对应后台配置的自由书写模式，无分段模板约束。"
+                  ],
+                  "triggers": [
+                    "点击发表日记 → 进入单文本框自由提交页"
+                  ]
+                },
+                {
+                  "id": "mini-legacy-hw",
+                  "label": "旧版问答作业兼容页",
+                  "tag": "兼容",
+                  "payload": {
+                    "route": "legacy-homework",
+                    "userRole": "student",
+                    "shareOpen": false
+                  },
+                  "rules": [
+                    "保留老课程问答/考试作业入口兼容，不中断存量学员学习。"
+                  ],
+                  "triggers": [
+                    "点击返回 → 回到课程目录"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "flows": [
+    {
+      "id": "admin-upload-optimize",
+      "title": "小鹅通上传流程优化主链路 (PC)",
+      "parentTitle": "管理后台 · 课程上新",
+      "date": "2026.12.31",
+      "appId": "admin",
+      "cardAspect": "pc",
+      "subtitle": "从教学素材入库、新建课程、批量挂课/克隆/复用、排期解锁到关联打卡的完整上新链路",
+      "steps": [
+        {
+          "id": "u1",
+          "stepNum": 1,
+          "title": "教学素材中心",
+          "stateLabel": "视频素材库默认态",
+          "appId": "admin",
+          "stateId": "admin-materials",
+          "edgeLabelOut": "批量上传视频",
+          "caption": "左侧两级目录树管理营期视频，删除被引用的视频时自动拦截提示"
+        },
+        {
+          "id": "u2",
+          "stepNum": 2,
+          "title": "教学素材中心",
+          "stateLabel": "批量上传视频队列",
+          "appId": "admin",
+          "stateId": "admin-materials-upload",
+          "edgeLabelOut": "去建课配置",
+          "caption": "单次队列支持多文件上传并指定目标分组，替代逐节单独上传"
+        },
+        {
+          "id": "u3",
+          "stepNum": 3,
+          "title": "课程列表",
+          "stateLabel": "新建课程抽屉",
+          "appId": "admin",
+          "stateId": "admin-course-create",
+          "edgeLabelOut": "选择上新方式",
+          "caption": "右侧 778px 抽屉一屏配齐归属端、指定用户权限、商城隐藏与防盗默认项"
+        }
+      ],
+      "decision": {
+        "id": "dec-upload-mode",
+        "title": "决策点：选择上新方式",
+        "defaultBranchId": "batch-new",
+        "branches": [
+          {
+            "id": "batch-new",
+            "label": "批量挂载新素材（推荐）",
+            "steps": [
+              {
+                "id": "u-b1-s4",
+                "stepNum": 4,
+                "title": "章节目录",
+                "stateLabel": "批量添加课时弹窗",
+                "appId": "admin",
+                "stateId": "admin-dir-batch-add",
+                "edgeLabelOut": "批量写入目录",
+                "caption": "勾选素材自动清洗课节名并指定目标章节，12 步/节压缩为 1 次提交"
+              },
+              {
+                "id": "u-b1-s5",
+                "stepNum": 5,
+                "title": "章节目录",
+                "stateLabel": "批量解锁排期弹窗",
+                "appId": "admin",
+                "stateId": "admin-dir-batch-unlock",
+                "edgeLabelOut": "确认排期草稿",
+                "caption": "按天/按周（跳过周末）自动推算解锁时间，草稿预览确认后统一生效"
+              }
+            ]
+          },
+          {
+            "id": "clone-term",
+            "label": "复制老课开新期",
+            "steps": [
+              {
+                "id": "u-b2-s4",
+                "stepNum": 4,
+                "title": "课程列表",
+                "stateLabel": "复制开新期弹窗",
+                "appId": "admin",
+                "stateId": "admin-course-clone",
+                "edgeLabelOut": "自动顺延排期",
+                "caption": "整课克隆章节结构与素材绑定，按新开营日期自动顺延全部解锁时间"
+              },
+              {
+                "id": "u-b2-s5",
+                "stepNum": 5,
+                "title": "章节目录",
+                "stateLabel": "单课节编辑抽屉",
+                "appId": "admin",
+                "stateId": "admin-dir-edit-lesson",
+                "edgeLabelOut": "微调完成",
+                "caption": "仅对个别试看课或特殊防盗课节做局部覆写，默认继承全局配置"
+              }
+            ]
+          },
+          {
+            "id": "import-partial",
+            "label": "跨课程挑选导入",
+            "steps": [
+              {
+                "id": "u-b3-s4",
+                "stepNum": 4,
+                "title": "章节目录",
+                "stateLabel": "跨课程复用课时弹窗",
+                "appId": "admin",
+                "stateId": "admin-dir-import-course",
+                "edgeLabelOut": "导入至章节",
+                "caption": "从历史课程按需勾选部分课节导入当前专题课，免重复绑定视频"
+              },
+              {
+                "id": "u-b3-s5",
+                "stepNum": 5,
+                "title": "章节目录",
+                "stateLabel": "批量解锁排期弹窗",
+                "appId": "admin",
+                "stateId": "admin-dir-batch-unlock",
+                "edgeLabelOut": "统一重排解锁",
+                "caption": "对新导入的组合课节统一重新排定解锁时间"
+              }
+            ]
+          }
+        ]
+      },
+      "afterSteps": [
+        {
+          "id": "u6",
+          "stepNum": 6,
+          "title": "章节目录",
+          "stateLabel": "目录默认态总览",
+          "appId": "admin",
+          "stateId": "admin-course-dir",
+          "edgeLabelOut": "关联周打卡",
+          "caption": "确认导学课、章节顺序、解锁时间与防盗徽标无误"
+        },
+        {
+          "id": "u7",
+          "stepNum": 7,
+          "title": "章节目录",
+          "stateLabel": "关联已有打卡弹窗",
+          "appId": "admin",
+          "stateId": "admin-dir-link-checkin",
+          "caption": "勾选打卡管理中已建活动，自动挂载至课程底部「作业打卡」章"
+        }
+      ]
+    },
+    {
+      "id": "enrollment-and-refund",
+      "title": "推广分享、开课预授权与退款回收 (PC ↔ 小程序)",
+      "parentTitle": "管理后台 · 学员与订单",
+      "isSubFlow": true,
+      "date": "2026.12.31",
+      "appId": "admin",
+      "cardAspect": "pc",
+      "subtitle": "课程上架后，通过渠道推广链接或批量手机号预授权给学员开课，并覆盖延期、锁权、订单退款自动回收权限的完整生命周期",
+      "steps": [
+        {
+          "id": "er1",
+          "stepNum": 1,
+          "title": "课程列表",
+          "stateLabel": "默认列表态",
+          "appId": "admin",
+          "stateId": "admin-course-list",
+          "edgeLabelOut": "推广或人工开课",
+          "caption": "按状态/访问模式筛选课程，行内直达分享推广、学员名单与章节管理"
+        }
+      ],
+      "decision": {
+        "id": "dec-enroll-channel",
+        "title": "决策点：推广或批量开课",
+        "defaultBranchId": "share-promo",
+        "branches": [
+          {
+            "id": "share-promo",
+            "label": "渠道推广分享链接",
+            "steps": [
+              {
+                "id": "er-b1-s2",
+                "stepNum": 2,
+                "title": "课程列表",
+                "stateLabel": "推广分享弹窗",
+                "appId": "admin",
+                "stateId": "admin-course-share",
+                "edgeLabelOut": "社群投放归因",
+                "caption": "自定义渠道参数后缀，实时生成小程序路径、H5 链接与扫码预览"
+              }
+            ]
+          },
+          {
+            "id": "batch-gift",
+            "label": "批量手机号预授权开课",
+            "steps": [
+              {
+                "id": "er-b2-s2",
+                "stepNum": 2,
+                "title": "学员列表",
+                "stateLabel": "批量手机号开课弹窗",
+                "appId": "admin",
+                "stateId": "admin-students-gift",
+                "edgeLabelOut": "写入预授权池",
+                "caption": "外部渠道收款后批量粘贴手机号赠课，未注册学员自动进入待认领池"
+              }
+            ]
+          }
+        ]
+      },
+      "afterSteps": [
+        {
+          "id": "er3",
+          "stepNum": 3,
+          "title": "学员列表",
+          "stateLabel": "全部学员与待认领",
+          "appId": "admin",
+          "stateId": "admin-students",
+          "edgeLabelOut": "单课学员管理",
+          "caption": "查看全部学员与待认领预授权名单，方便班主任跟进未登录学员"
+        },
+        {
+          "id": "er4",
+          "stepNum": 4,
+          "title": "课程内学员",
+          "stateLabel": "课程学员名单",
+          "appId": "admin",
+          "stateId": "admin-course-users",
+          "edgeLabelOut": "订单与售后",
+          "caption": "在单课程维度支持批量延长有效期、手动锁权/恢复权限与导出名单"
+        },
+        {
+          "id": "er5",
+          "stepNum": 5,
+          "title": "订单明细",
+          "stateLabel": "订单列表与退款回收",
+          "appId": "admin",
+          "stateId": "admin-orders",
+          "edgeLabelOut": "同步至学员端",
+          "caption": "执行全额退款后自动回收该订单对应课程权限，并记入操作审计日志"
+        },
+        {
+          "id": "er6",
+          "stepNum": 6,
+          "title": "学员首页 (小程序)",
+          "stateLabel": "已购课权限实时生效",
+          "appId": "miniprogram",
+          "stateId": "mini-home",
+          "cardAspect": "mobile",
+          "caption": "开课或认领预授权后，学员登录小程序首页即刻可见对应营期课程"
+        }
+      ]
+    },
+    {
+      "id": "student-learning-journey",
+      "title": "学员小程序完整学习路径 (小程序)",
+      "parentTitle": "用户端小程序 · 学员端",
+      "date": "2026.12.31",
+      "appId": "miniprogram",
+      "cardAspect": "mobile",
+      "subtitle": "覆盖学员从选课商城、已购首页、章节目录、防拖视频播放到结构化/自由打卡、分享转发与旧版问答作业兼容的完整端内体验",
+      "steps": [
+        {
+          "id": "sl1",
+          "stepNum": 1,
+          "title": "选课商城",
+          "stateLabel": "公开课程列表",
+          "appId": "miniprogram",
+          "stateId": "mini-shop",
+          "cardAspect": "mobile",
+          "edgeLabelOut": "进入已购学习",
+          "caption": "仅展示公开售卖课程，后台开启「商城隐藏」的指定用户课不会露出"
+        },
+        {
+          "id": "sl2",
+          "stepNum": 2,
+          "title": "学员学习首页",
+          "stateLabel": "已购课默认首页",
+          "appId": "miniprogram",
+          "stateId": "mini-home",
+          "cardAspect": "mobile",
+          "edgeLabelOut": "查看课程目录",
+          "caption": "置顶在学营期与待办打卡，按 80% 完播口径展示整体学习进度"
+        },
+        {
+          "id": "sl3",
+          "stepNum": 3,
+          "title": "课程详情",
+          "stateLabel": "章节目录展开态",
+          "appId": "miniprogram",
+          "stateId": "mini-course",
+          "cardAspect": "mobile",
+          "edgeLabelOut": "选择学习动作",
+          "caption": "自动定位「上次学到」，未到解锁日期的课节显示锁图标与倒计时"
+        }
+      ],
+      "decision": {
+        "id": "dec-student-action",
+        "title": "决策点：课中学习与互动",
+        "defaultBranchId": "watch-structured",
+        "branches": [
+          {
+            "id": "watch-structured",
+            "label": "看视频 + 结构化打卡（主路径）",
+            "steps": [
+              {
+                "id": "sl-b1-s4",
+                "stepNum": 4,
+                "title": "视频播放页",
+                "stateLabel": "防拖播放与跑马灯",
+                "appId": "miniprogram",
+                "stateId": "mini-player",
+                "cardAspect": "mobile",
+                "edgeLabelOut": "完播去做打卡",
+                "caption": "首次播放禁止快进未看区域，叠加学员姓名/手机号防录屏跑马灯"
+              },
+              {
+                "id": "sl-b1-s5",
+                "stepNum": 5,
+                "title": "单周任务详情",
+                "stateLabel": "结构化打卡详情",
+                "appId": "miniprogram",
+                "stateId": "mini-checkin",
+                "cardAspect": "mobile",
+                "edgeLabelOut": "发表实践日记",
+                "caption": "展示四步结构化指引、精选范例与助教点评，评论内置敏感词拦截"
+              },
+              {
+                "id": "sl-b1-s6",
+                "stepNum": 6,
+                "title": "发表日记页",
+                "stateLabel": "发表结构化日记",
+                "appId": "miniprogram",
+                "stateId": "mini-checkin-submit",
+                "cardAspect": "mobile",
+                "edgeLabelOut": "提交完成",
+                "caption": "分段填写实操复盘，支持选择「全班可见」或「仅管理员/助教可见」"
+              }
+            ]
+          },
+          {
+            "id": "free-and-wall",
+            "label": "自由书写打卡与动态墙",
+            "steps": [
+              {
+                "id": "sl-b2-s4",
+                "stepNum": 4,
+                "title": "单周任务详情",
+                "stateLabel": "自由书写打卡模式",
+                "appId": "miniprogram",
+                "stateId": "mini-checkin-free",
+                "cardAspect": "mobile",
+                "edgeLabelOut": "逛班级动态墙",
+                "caption": "无分段模板限制，适合营期感悟分享与轻松打卡"
+              },
+              {
+                "id": "sl-b2-s5",
+                "stepNum": 5,
+                "title": "班级打卡动态",
+                "stateLabel": "普通学员视角（无点评图标）",
+                "appId": "miniprogram",
+                "stateId": "mini-student-activity",
+                "cardAspect": "mobile",
+                "edgeLabelOut": "完成互动",
+                "caption": "普通学员自动隐藏助教胶囊与第 3 个点评图标，仅保留点赞与互评"
+              }
+            ]
+          },
+          {
+            "id": "share-and-legacy",
+            "label": "转发分享与旧版问答兼容",
+            "steps": [
+              {
+                "id": "sl-b3-s4",
+                "stepNum": 4,
+                "title": "课程分享",
+                "stateLabel": "微信分享底栏弹层",
+                "appId": "miniprogram",
+                "stateId": "mini-course-share",
+                "cardAspect": "mobile",
+                "edgeLabelOut": "老课问答入口",
+                "caption": "支持生成课程推广海报或直接转发给微信好友"
+              },
+              {
+                "id": "sl-b3-s5",
+                "stepNum": 5,
+                "title": "历史作业兼容",
+                "stateLabel": "旧版问答作业兼容页",
+                "appId": "miniprogram",
+                "stateId": "mini-legacy-hw",
+                "cardAspect": "mobile",
+                "edgeLabelOut": "返回学习",
+                "caption": "保留存量老课程问答/考试作业入口，升级不中断老学员进度"
+              }
+            ]
+          }
+        ]
+      },
+      "afterSteps": [
+        {
+          "id": "sl7",
+          "stepNum": 7,
+          "title": "个人中心",
+          "stateLabel": "我的课程与身份视角",
+          "appId": "miniprogram",
+          "stateId": "mini-mine",
+          "cardAspect": "mobile",
+          "caption": "查看我的课程有效期，演示模式支持一键切换「普通学员 / 授权助教」"
+        }
+      ]
+    },
+    {
+      "id": "cross-end-checkin",
+      "title": "跨端打卡督学与助教手机点评闭环 (PC ↔ 小程序)",
+      "parentTitle": "打卡督学 · 助教协同",
+      "isSubFlow": true,
+      "date": "2026.12.31",
+      "appId": "miniprogram",
+      "cardAspect": "mobile",
+      "subtitle": "班主任在 PC 后台建好打卡任务与「助教↔分组」绑定 → 学员提交 → 助教从小程序首页直达「待我点评（2组）」，点右下角专属图标完成官方点评并回看或代班",
+      "steps": [
+        {
+          "id": "ce1",
+          "stepNum": 1,
+          "title": "打卡管理 (PC)",
+          "stateLabel": "新建结构化打卡抽屉",
+          "appId": "admin",
+          "stateId": "admin-checkin-create-task",
+          "cardAspect": "pc",
+          "edgeLabelOut": "同步至小程序",
+          "caption": "PC 后台配置四步模板、绑定「助教↔2组」并自动挂载至课程底部"
+        },
+        {
+          "id": "ce2",
+          "stepNum": 2,
+          "title": "学员发表 (小程序)",
+          "stateLabel": "发表结构化日记页",
+          "appId": "miniprogram",
+          "stateId": "mini-checkin-submit",
+          "cardAspect": "mobile",
+          "edgeLabelOut": "进入本组待评",
+          "caption": "学员按模板提交实践复盘，自动归入所属 2 组待助教点评"
+        },
+        {
+          "id": "ce3",
+          "stepNum": 3,
+          "title": "助教首页 (M01)",
+          "stateLabel": "助教首页直达入口",
+          "appId": "miniprogram",
+          "stateId": "mini-ta-home",
+          "cardAspect": "mobile",
+          "edgeLabelOut": "免筛选进本组",
+          "caption": "助教免登 PC 后台，小程序首页打卡卡直接显示「助教待评 N（本组）」"
+        },
+        {
+          "id": "ce4",
+          "stepNum": 4,
+          "title": "助教动态 (2组)",
+          "stateLabel": "待我点评（自动定位2组）",
+          "appId": "miniprogram",
+          "stateId": "mini-ta-activity",
+          "cardAspect": "mobile",
+          "edgeLabelOut": "点右下角图标",
+          "caption": "自动定位本组未评清单，0 次筛选；每条右下角仅助教可见第 3 个点评图标"
+        },
+        {
+          "id": "ce5",
+          "stepNum": 5,
+          "title": "助教官方点评",
+          "stateLabel": "星级点评弹层",
+          "appId": "miniprogram",
+          "stateId": "mini-ta-review",
+          "cardAspect": "mobile",
+          "edgeLabelOut": "发布并流转",
+          "caption": "支持 1~5 星评分、快捷评语与设为精选，发布后顶部待评计数实时减 1"
+        }
+      ],
+      "decision": {
+        "id": "dec-ta-post-review",
+        "title": "决策点：点评后回看或代班",
+        "defaultBranchId": "ta-done-branch",
+        "branches": [
+          {
+            "id": "ta-done-branch",
+            "label": "本组已评回看（2组）",
+            "steps": [
+              {
+                "id": "ce-b1-s6",
+                "stepNum": 6,
+                "title": "助教动态 (2组)",
+                "stateLabel": "本组已评回看",
+                "appId": "miniprogram",
+                "stateId": "mini-ta-done",
+                "cardAspect": "mobile",
+                "caption": "回看本组已完成点评的官方卡片，支持点击右上角「编辑」补充评语"
+              }
+            ]
+          },
+          {
+            "id": "ta-all-branch",
+            "label": "全班动态（代班/抽查）",
+            "steps": [
+              {
+                "id": "ce-b2-s6",
+                "stepNum": 6,
+                "title": "助教动态 (全班)",
+                "stateLabel": "全班动态（1组+2组）",
+                "appId": "miniprogram",
+                "stateId": "mini-ta-all",
+                "cardAspect": "mobile",
+                "caption": "助教请假代班或班主任抽查时，点击顶部胶囊 1 步查看全班动态"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-analytics-and-audit",
+      "title": "教务学情数据与后台打卡审核 (PC)",
+      "parentTitle": "管理后台 · 数据与督学",
+      "isSubFlow": true,
+      "date": "2026.12.31",
+      "appId": "admin",
+      "cardAspect": "pc",
+      "subtitle": "教务/班主任从全域数据总览下钻至单课学情，再到后台核查打卡任务、处理敏感词审核与模拟助教手机端点评分身",
+      "steps": [
+        {
+          "id": "oa1",
+          "stepNum": 1,
+          "title": "全域课程数据中心",
+          "stateLabel": "跨课程数据总览",
+          "appId": "admin",
+          "stateId": "admin-course-data",
+          "edgeLabelOut": "下钻单课学情",
+          "caption": "集中对比各营期课程到课率、完课率与作业打卡参与趋势"
+        },
+        {
+          "id": "oa2",
+          "stepNum": 2,
+          "title": "单课学情数据",
+          "stateLabel": "到课/完课明细",
+          "appId": "admin",
+          "stateId": "admin-course-analytics",
+          "edgeLabelOut": "核查打卡进度",
+          "caption": "按 5 分钟到课与 80% 完播口径统计各节完成率，支持异步导出报表"
+        },
+        {
+          "id": "oa3",
+          "stepNum": 3,
+          "title": "打卡活动管理",
+          "stateLabel": "打卡任务列表",
+          "appId": "admin",
+          "stateId": "admin-checkin-tasks",
+          "edgeLabelOut": "进入点评与审核",
+          "caption": "按周查看各期打卡任务提交数与待点评数，管理关联课程与分组"
+        },
+        {
+          "id": "oa4",
+          "stepNum": 4,
+          "title": "打卡作业审核",
+          "stateLabel": "作业点评与敏感词审核",
+          "appId": "admin",
+          "stateId": "admin-checkin-submissions",
+          "edgeLabelOut": "预览手机点评",
+          "caption": "按待点评/敏感词拦截/举报快捷筛选，支持置顶精选与违规隐藏"
+        },
+        {
+          "id": "oa5",
+          "stepNum": 5,
+          "title": "跨端预览",
+          "stateLabel": "助教手机端点评模拟",
+          "appId": "admin",
+          "stateId": "admin-checkin-mobile-ta",
+          "caption": "PC 后台内嵌手机模拟器演示助教端分权与点评回写效果"
+        }
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "id": "v1-current-review",
+      "name": "V1.0 当前评审基线",
+      "description": "干净的工作方案，用于现场评审时直接点击画布改文案、隐藏控件或添加交互批注。",
+      "baselineVersion": "V1.0",
+      "createdAt": "2026-12-31T08:40:00.000Z",
+      "updatedAt": "2026-12-31T01:56:24.543Z",
+      "patches": []
+    }
+  ],
+  "demoStatus": {
+    "admin": {
+      "ready": true,
+      "sizeKB": 1043.7
+    },
+    "miniprogram": {
+      "ready": true,
+      "sizeKB": 697.8
+    }
+  },
+  "workbenchRoot": "",
+  "offlineMode": true
+}

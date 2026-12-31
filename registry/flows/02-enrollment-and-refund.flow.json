@@ -1,0 +1,103 @@
+{
+  "id": "enrollment-and-refund",
+  "title": "推广分享、开课预授权与退款回收 (PC ↔ 小程序)",
+  "parentTitle": "管理后台 · 学员与订单",
+  "isSubFlow": true,
+  "date": "2026.12.31",
+  "appId": "admin",
+  "cardAspect": "pc",
+  "subtitle": "课程上架后，通过渠道推广链接或批量手机号预授权给学员开课，并覆盖延期、锁权、订单退款自动回收权限的完整生命周期",
+  "steps": [
+    {
+      "id": "er1",
+      "stepNum": 1,
+      "title": "课程列表",
+      "stateLabel": "默认列表态",
+      "appId": "admin",
+      "stateId": "admin-course-list",
+      "edgeLabelOut": "推广或人工开课",
+      "caption": "按状态/访问模式筛选课程，行内直达分享推广、学员名单与章节管理"
+    }
+  ],
+  "decision": {
+    "id": "dec-enroll-channel",
+    "title": "决策点：推广或批量开课",
+    "defaultBranchId": "share-promo",
+    "branches": [
+      {
+        "id": "share-promo",
+        "label": "渠道推广分享链接",
+        "steps": [
+          {
+            "id": "er-b1-s2",
+            "stepNum": 2,
+            "title": "课程列表",
+            "stateLabel": "推广分享弹窗",
+            "appId": "admin",
+            "stateId": "admin-course-share",
+            "edgeLabelOut": "社群投放归因",
+            "caption": "自定义渠道参数后缀，实时生成小程序路径、H5 链接与扫码预览"
+          }
+        ]
+      },
+      {
+        "id": "batch-gift",
+        "label": "批量手机号预授权开课",
+        "steps": [
+          {
+            "id": "er-b2-s2",
+            "stepNum": 2,
+            "title": "学员列表",
+            "stateLabel": "批量手机号开课弹窗",
+            "appId": "admin",
+            "stateId": "admin-students-gift",
+            "edgeLabelOut": "写入预授权池",
+            "caption": "外部渠道收款后批量粘贴手机号赠课，未注册学员自动进入待认领池"
+          }
+        ]
+      }
+    ]
+  },
+  "afterSteps": [
+    {
+      "id": "er3",
+      "stepNum": 3,
+      "title": "学员列表",
+      "stateLabel": "全部学员与待认领",
+      "appId": "admin",
+      "stateId": "admin-students",
+      "edgeLabelOut": "单课学员管理",
+      "caption": "查看全部学员与待认领预授权名单，方便班主任跟进未登录学员"
+    },
+    {
+      "id": "er4",
+      "stepNum": 4,
+      "title": "课程内学员",
+      "stateLabel": "课程学员名单",
+      "appId": "admin",
+      "stateId": "admin-course-users",
+      "edgeLabelOut": "订单与售后",
+      "caption": "在单课程维度支持批量延长有效期、手动锁权/恢复权限与导出名单"
+    },
+    {
+      "id": "er5",
+      "stepNum": 5,
+      "title": "订单明细",
+      "stateLabel": "订单列表与退款回收",
+      "appId": "admin",
+      "stateId": "admin-orders",
+      "edgeLabelOut": "同步至学员端",
+      "caption": "执行全额退款后自动回收该订单对应课程权限，并记入操作审计日志"
+    },
+    {
+      "id": "er6",
+      "stepNum": 6,
+      "title": "学员首页 (小程序)",
+      "stateLabel": "已购课权限实时生效",
+      "appId": "miniprogram",
+      "stateId": "mini-home",
+      "cardAspect": "mobile",
+      "caption": "开课或认领预授权后，学员登录小程序首页即刻可见对应营期课程"
+    }
+  ]
+}

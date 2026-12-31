@@ -1,0 +1,106 @@
+{
+  "id": "cross-end-checkin",
+  "title": "跨端打卡督学与助教手机点评闭环 (PC ↔ 小程序)",
+  "parentTitle": "打卡督学 · 助教协同",
+  "isSubFlow": true,
+  "date": "2026.12.31",
+  "appId": "miniprogram",
+  "cardAspect": "mobile",
+  "subtitle": "班主任在 PC 后台建好打卡任务与「助教↔分组」绑定 → 学员提交 → 助教从小程序首页直达「待我点评（2组）」，点右下角专属图标完成官方点评并回看或代班",
+  "steps": [
+    {
+      "id": "ce1",
+      "stepNum": 1,
+      "title": "打卡管理 (PC)",
+      "stateLabel": "新建结构化打卡抽屉",
+      "appId": "admin",
+      "stateId": "admin-checkin-create-task",
+      "cardAspect": "pc",
+      "edgeLabelOut": "同步至小程序",
+      "caption": "PC 后台配置四步模板、绑定「助教↔2组」并自动挂载至课程底部"
+    },
+    {
+      "id": "ce2",
+      "stepNum": 2,
+      "title": "学员发表 (小程序)",
+      "stateLabel": "发表结构化日记页",
+      "appId": "miniprogram",
+      "stateId": "mini-checkin-submit",
+      "cardAspect": "mobile",
+      "edgeLabelOut": "进入本组待评",
+      "caption": "学员按模板提交实践复盘，自动归入所属 2 组待助教点评"
+    },
+    {
+      "id": "ce3",
+      "stepNum": 3,
+      "title": "助教首页 (M01)",
+      "stateLabel": "助教首页直达入口",
+      "appId": "miniprogram",
+      "stateId": "mini-ta-home",
+      "cardAspect": "mobile",
+      "edgeLabelOut": "免筛选进本组",
+      "caption": "助教免登 PC 后台，小程序首页打卡卡直接显示「助教待评 N（本组）」"
+    },
+    {
+      "id": "ce4",
+      "stepNum": 4,
+      "title": "助教动态 (2组)",
+      "stateLabel": "待我点评（自动定位2组）",
+      "appId": "miniprogram",
+      "stateId": "mini-ta-activity",
+      "cardAspect": "mobile",
+      "edgeLabelOut": "点右下角图标",
+      "caption": "自动定位本组未评清单，0 次筛选；每条右下角仅助教可见第 3 个点评图标"
+    },
+    {
+      "id": "ce5",
+      "stepNum": 5,
+      "title": "助教官方点评",
+      "stateLabel": "星级点评弹层",
+      "appId": "miniprogram",
+      "stateId": "mini-ta-review",
+      "cardAspect": "mobile",
+      "edgeLabelOut": "发布并流转",
+      "caption": "支持 1~5 星评分、快捷评语与设为精选，发布后顶部待评计数实时减 1"
+    }
+  ],
+  "decision": {
+    "id": "dec-ta-post-review",
+    "title": "决策点：点评后回看或代班",
+    "defaultBranchId": "ta-done-branch",
+    "branches": [
+      {
+        "id": "ta-done-branch",
+        "label": "本组已评回看（2组）",
+        "steps": [
+          {
+            "id": "ce-b1-s6",
+            "stepNum": 6,
+            "title": "助教动态 (2组)",
+            "stateLabel": "本组已评回看",
+            "appId": "miniprogram",
+            "stateId": "mini-ta-done",
+            "cardAspect": "mobile",
+            "caption": "回看本组已完成点评的官方卡片，支持点击右上角「编辑」补充评语"
+          }
+        ]
+      },
+      {
+        "id": "ta-all-branch",
+        "label": "全班动态（代班/抽查）",
+        "steps": [
+          {
+            "id": "ce-b2-s6",
+            "stepNum": 6,
+            "title": "助教动态 (全班)",
+            "stateLabel": "全班动态（1组+2组）",
+            "appId": "miniprogram",
+            "stateId": "mini-ta-all",
+            "cardAspect": "mobile",
+            "caption": "助教请假代班或班主任抽查时，点击顶部胶囊 1 步查看全班动态"
+          }
+        ]
+      }
+    ]
+  }
+}

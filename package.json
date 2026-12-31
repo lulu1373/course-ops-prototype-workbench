@@ -1,0 +1,35 @@
+{
+  "name": "zhihui-prototype-workbench",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "sync:demos": "node scripts/sync-demos.mjs",
+    "dev:api": "node server/patch-server.mjs",
+    "dev:ui": "vite --port 4170 --host 127.0.0.1",
+    "dev": "node scripts/run-dev.mjs",
+    "build": "vite build",
+    "build:pages": "node scripts/build-static-site.mjs",
+    "start": "node scripts/sync-demos.mjs && vite build && node server/patch-server.mjs --serve-dist",
+    "export:html": "node scripts/build-review-html.mjs",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.27.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.8.2"
+  }
+}

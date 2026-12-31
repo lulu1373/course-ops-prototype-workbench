@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+    color: #18181b;
+    background-color: #f4f5f7;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.sc-flow-dots {
+  background-color: #fafafa;
+  background-image: radial-gradient(#dde1e7 1.1px, transparent 1.1px);
+  background-size: 18px 18px;
+}
+
+@keyframes wbSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.9;
+  }
+  70% {
+    transform: translateX(0%);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-wb-sweep {
+  animation: wbSweep 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes wbPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-wb-popover {
+  animation: wbPopoverIn 140ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes wbVeilFade {
+  from {
+    opacity: 0.32;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.animate-wb-veil {
+  animation: wbVeilFade 180ms ease-out forwards;
+}
+
+@keyframes wbBranchIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-wb-branch-in {
+  animation: wbBranchIn 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e2e4e9;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5c9d3;
+}

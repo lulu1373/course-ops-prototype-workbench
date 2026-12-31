@@ -1,0 +1,61 @@
+{
+  "id": "ops-analytics-and-audit",
+  "title": "教务学情数据与后台打卡审核 (PC)",
+  "parentTitle": "管理后台 · 数据与督学",
+  "isSubFlow": true,
+  "date": "2026.12.31",
+  "appId": "admin",
+  "cardAspect": "pc",
+  "subtitle": "教务/班主任从全域数据总览下钻至单课学情，再到后台核查打卡任务、处理敏感词审核与模拟助教手机端点评分身",
+  "steps": [
+    {
+      "id": "oa1",
+      "stepNum": 1,
+      "title": "全域课程数据中心",
+      "stateLabel": "跨课程数据总览",
+      "appId": "admin",
+      "stateId": "admin-course-data",
+      "edgeLabelOut": "下钻单课学情",
+      "caption": "集中对比各营期课程到课率、完课率与作业打卡参与趋势"
+    },
+    {
+      "id": "oa2",
+      "stepNum": 2,
+      "title": "单课学情数据",
+      "stateLabel": "到课/完课明细",
+      "appId": "admin",
+      "stateId": "admin-course-analytics",
+      "edgeLabelOut": "核查打卡进度",
+      "caption": "按 5 分钟到课与 80% 完播口径统计各节完成率，支持异步导出报表"
+    },
+    {
+      "id": "oa3",
+      "stepNum": 3,
+      "title": "打卡活动管理",
+      "stateLabel": "打卡任务列表",
+      "appId": "admin",
+      "stateId": "admin-checkin-tasks",
+      "edgeLabelOut": "进入点评与审核",
+      "caption": "按周查看各期打卡任务提交数与待点评数，管理关联课程与分组"
+    },
+    {
+      "id": "oa4",
+      "stepNum": 4,
+      "title": "打卡作业审核",
+      "stateLabel": "作业点评与敏感词审核",
+      "appId": "admin",
+      "stateId": "admin-checkin-submissions",
+      "edgeLabelOut": "预览手机点评",
+      "caption": "按待点评/敏感词拦截/举报快捷筛选，支持置顶精选与违规隐藏"
+    },
+    {
+      "id": "oa5",
+      "stepNum": 5,
+      "title": "跨端预览",
+      "stateLabel": "助教手机端点评模拟",
+      "appId": "admin",
+      "stateId": "admin-checkin-mobile-ta",
+      "caption": "PC 后台内嵌手机模拟器演示助教端分权与点评回写效果"
+    }
+  ]
+}

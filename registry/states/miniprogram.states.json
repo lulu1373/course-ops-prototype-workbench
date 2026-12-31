@@ -1,0 +1,284 @@
+{
+  "appId": "miniprogram",
+  "defaultStateId": "mini-ta-activity",
+  "modules": [
+    {
+      "id": "mini-ta-module",
+      "title": "助教端点评（免筛选直达本组）",
+      "pages": [
+        {
+          "id": "mini-page-ta-activity",
+          "routeKey": "ta-checkin",
+          "title": "助教打卡动态与点评页",
+          "sourceFile": "大智慧用户端小程序Demo/src/components/TaCheckinActivityPage.tsx",
+          "summary": "后台已绑定「助教 ↔ 负责分组」，助教进入小程序默认自动定位「待我点评（2组）」，省去小鹅通每次手动开 4 维筛选抽屉挑分组的步骤；保留顶部轻量胶囊支持回看已评与代班切全班。",
+          "states": [
+            {
+              "id": "mini-ta-activity",
+              "label": "待我点评（默认自动定位2组）",
+              "tag": "核心",
+              "payload": {
+                "route": "ta-checkin",
+                "userRole": "ta",
+                "taQuickTab": "pending-mine",
+                "taReviewEntryId": null,
+                "shareOpen": false
+              },
+              "rules": [
+                "后台匹配助教手机号自动定位其负责的「2组」并默认选中「待我点评(N)」，0 次点击筛选即可直接逐条点评。",
+                "仅授权助教在每条动态右下角显示第 3 个「助教专属点评图标」（人像+批改纸轮廓），普通学员视角自动隐藏。"
+              ],
+              "triggers": [
+                "点击右下角第 3 个助教图标 → 弹出官方星级点评底栏",
+                "点击顶部「本组已评」或「全班动态」胶囊 → 1 步切换视图"
+              ]
+            },
+            {
+              "id": "mini-ta-done",
+              "label": "本组已评回看（2组）",
+              "tag": "回看",
+              "payload": {
+                "route": "ta-checkin",
+                "userRole": "ta",
+                "taQuickTab": "done-mine",
+                "taReviewEntryId": null,
+                "shareOpen": false
+              },
+              "rules": [
+                "展示本组已完成点评的学员动态与官方点评卡片，支持点击「编辑」补充修改评语。"
+              ],
+              "triggers": [
+                "点击官方点评卡片右上角「编辑」→ 修改星级或评语"
+              ]
+            },
+            {
+              "id": "mini-ta-all",
+              "label": "全班动态（代班/抽查）",
+              "tag": "协作兜底",
+              "payload": {
+                "route": "ta-checkin",
+                "userRole": "ta",
+                "taQuickTab": "all-class",
+                "taReviewEntryId": null,
+                "shareOpen": false
+              },
+              "rules": [
+                "当助教请假代班或班主任手机抽查全班作业时，点一下「全班动态」即可查看 1组/2组 全部打卡记录。"
+              ],
+              "triggers": [
+                "切回「待我点评」→ 立即回到本组待办清单"
+              ]
+            },
+            {
+              "id": "mini-ta-review",
+              "label": "助教官方星级点评弹层",
+              "tag": "点评",
+              "payload": {
+                "route": "ta-checkin",
+                "userRole": "ta",
+                "taQuickTab": "pending-mine",
+                "taReviewEntryId": "sub-2",
+                "shareOpen": false
+              },
+              "rules": [
+                "支持 1~5 星评价、常用评语一键填入、自定义评语输入与「同时设为精选日记」开关。",
+                "发布后该条自动从未点评待办流转至「本组已评」，顶部计数实时刷新。"
+              ],
+              "triggers": [
+                "点击「发布官方点评」→ 待我点评减 1、本组已评加 1"
+              ]
+            },
+            {
+              "id": "mini-student-activity",
+              "label": "普通学员同页对照（无点评图标）",
+              "tag": "分权对比",
+              "payload": {
+                "route": "ta-checkin",
+                "userRole": "student",
+                "taQuickTab": "all-class",
+                "taReviewEntryId": null,
+                "shareOpen": false
+              },
+              "rules": [
+                "同一打卡活动页在普通学员视角下自动隐藏顶部助教快捷胶囊、分组标及右下角第 3 个助教点评图标，只保留点赞与普通互动评论。"
+              ],
+              "triggers": [
+                "切回「待我点评」可直观对照分权差异"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mini-page-ta-home",
+          "routeKey": "home",
+          "title": "助教首页直达入口（M01）",
+          "sourceFile": "大智慧用户端小程序Demo/src/components/HomeAndMinePages.tsx",
+          "summary": "助教不登 PC 后台，打开小程序首页即见带「助教待评 N（本组）」提示的打卡活动卡片，点击直达本组待评列表。",
+          "states": [
+            {
+              "id": "mini-ta-home",
+              "label": "助教首页入口（M01）",
+              "tag": "入口",
+              "payload": { "route": "home", "userRole": "ta", "courseId": "c-parenting-1", "shareOpen": false },
+              "rules": [
+                "自动匹配后台绑定的助教手机号与负责分组，首页打卡卡片直接显示本组待评数。"
+              ],
+              "triggers": ["点击顶部打卡活动卡 → 直达「待我点评（2组）」"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mini-learn",
+      "title": "学员学习与选课入口",
+      "pages": [
+        {
+          "id": "mini-page-home",
+          "routeKey": "home",
+          "title": "学员学习首页",
+          "sourceFile": "大智慧用户端小程序Demo/src/components/HomeAndMinePages.tsx",
+          "summary": "已购课程卡片、上次学习进度续播入口、当前营期待完成打卡提醒。",
+          "states": [
+            {
+              "id": "mini-home",
+              "label": "已购课默认首页",
+              "tag": "核心",
+              "payload": { "route": "home", "userRole": "student", "courseId": "c-parenting-1", "shareOpen": false },
+              "rules": [
+                "置顶显示打卡活动与在学课程，整体完成度按 80% 完播口径计算。"
+              ],
+              "triggers": ["点击课程卡片 → 进入课程详情目录", "点击打卡卡片 → 进入打卡活动页"]
+            },
+            {
+              "id": "mini-shop",
+              "label": "选课商城页",
+              "tag": "商城",
+              "payload": { "route": "shop", "userRole": "student", "shareOpen": false },
+              "rules": [
+                "仅展示公开售卖课程；后台开启「商城隐藏」的指定用户课程不会出现在此列表。"
+              ],
+              "triggers": ["点击课程 → 进入课程详情页"]
+            },
+            {
+              "id": "mini-mine",
+              "label": "我的个人中心",
+              "tag": "个人",
+              "payload": { "route": "mine", "userRole": "ta", "shareOpen": false },
+              "rules": [
+                "支持查看我的课程有效期与在小程序内手动切换「普通学员 / 授权助教」身份视角。"
+              ],
+              "triggers": ["点击身份切换 → 演示同页分权效果"]
+            }
+          ]
+        },
+        {
+          "id": "mini-page-course",
+          "routeKey": "course",
+          "title": "课程详情与目录",
+          "sourceFile": "大智慧用户端小程序Demo/src/components/CourseDetailPage.tsx",
+          "summary": "展示导学课、章节折叠目录、定时未解锁课节锁图标、上次学习定位与分享弹层。",
+          "states": [
+            {
+              "id": "mini-course",
+              "label": "章节目录展开态",
+              "tag": "核心",
+              "payload": { "route": "course", "userRole": "student", "courseId": "c-parenting-1", "shareOpen": false },
+              "rules": [
+                "自动标记「上次学到」课节；未到解锁时间的课节显示锁图标和倒计时解锁日期。",
+                "底部「作业打卡」章节直接承接后台挂载的周打卡任务。"
+              ],
+              "triggers": ["点击已解锁视频 → 进入播放器", "点击打卡课节 → 进入打卡详情"]
+            },
+            {
+              "id": "mini-course-share",
+              "label": "微信分享底栏弹层",
+              "tag": "弹层",
+              "payload": { "route": "course", "userRole": "student", "courseId": "c-parenting-1", "shareOpen": true },
+              "rules": [
+                "支持生成海报或转发给微信好友。"
+              ],
+              "triggers": ["点击蒙层或取消 → 关闭分享面板"]
+            }
+          ]
+        },
+        {
+          "id": "mini-page-player",
+          "routeKey": "player",
+          "title": "视频播放页（防盗与心跳）",
+          "sourceFile": "大智慧用户端小程序Demo/src/components/VideoPlayerPage.tsx",
+          "summary": "模拟首次防拖动进度条、防录屏跑马灯水印、1080P 清晰度切换与学情心跳上报。",
+          "states": [
+            {
+              "id": "mini-player",
+              "label": "防拖播放与跑马灯态",
+              "tag": "核心",
+              "payload": { "route": "player", "userRole": "student", "courseId": "c-parenting-1", "lessonId": "l-02", "shareOpen": false },
+              "rules": [
+                "未完播前拖动未看区域会被拦截提示；视频画面飘动学员姓名/手机号防录屏跑马灯。",
+                "播放进度达到 80% 自动标记完课，并同步更新课程进度条。"
+              ],
+              "triggers": ["拖动进度条 → 触发防拖动校验提示", "点击目录切节 → 切换当前课节"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mini-checkin",
+      "title": "单任务打卡与历史作业兼容",
+      "pages": [
+        {
+          "id": "mini-page-checkin",
+          "routeKey": "checkin",
+          "title": "单周任务详情与提交页",
+          "sourceFile": "大智慧用户端小程序Demo/src/components/CheckinPages.tsx",
+          "summary": "查看作业要求与范例、浏览同学打卡、提交结构化或自由书写日记，助教视角同样可直接点击右下角图标点评。",
+          "states": [
+            {
+              "id": "mini-checkin",
+              "label": "结构化打卡详情",
+              "tag": "核心",
+              "payload": { "route": "checkin", "userRole": "student", "checkinId": "ck-w1", "shareOpen": false },
+              "rules": [
+                "展示后台配置的结构化四步指引与优秀范例，精选日记与助教点评置顶高亮。",
+                "评论区内置敏感词实时拦截。"
+              ],
+              "triggers": ["点击「去打卡/发表日记」→ 进入结构化提交页"]
+            },
+            {
+              "id": "mini-checkin-submit",
+              "label": "发表结构化日记页",
+              "tag": "表单",
+              "payload": { "route": "checkin-submit", "userRole": "student", "checkinId": "ck-w1", "shareOpen": false },
+              "rules": [
+                "按后台配置的自定义字段分段填写，支持选择「全班可见」或「仅管理员/助教可见」。"
+              ],
+              "triggers": ["点击发表 → 返回动态页并实时展示"]
+            },
+            {
+              "id": "mini-checkin-free",
+              "label": "自由书写打卡模式",
+              "tag": "模式对比",
+              "payload": { "route": "checkin", "userRole": "student", "checkinId": "ck-w2", "shareOpen": false },
+              "rules": [
+                "对应后台配置的自由书写模式，无分段模板约束。"
+              ],
+              "triggers": ["点击发表日记 → 进入单文本框自由提交页"]
+            },
+            {
+              "id": "mini-legacy-hw",
+              "label": "旧版问答作业兼容页",
+              "tag": "兼容",
+              "payload": { "route": "legacy-homework", "userRole": "student", "shareOpen": false },
+              "rules": [
+                "保留老课程问答/考试作业入口兼容，不中断存量学员学习。"
+              ],
+              "triggers": ["点击返回 → 回到课程目录"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

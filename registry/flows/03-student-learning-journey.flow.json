@@ -1,0 +1,158 @@
+{
+  "id": "student-learning-journey",
+  "title": "学员小程序完整学习路径 (小程序)",
+  "parentTitle": "用户端小程序 · 学员端",
+  "date": "2026.12.31",
+  "appId": "miniprogram",
+  "cardAspect": "mobile",
+  "subtitle": "覆盖学员从选课商城、已购首页、章节目录、防拖视频播放到结构化/自由打卡、分享转发与旧版问答作业兼容的完整端内体验",
+  "steps": [
+    {
+      "id": "sl1",
+      "stepNum": 1,
+      "title": "选课商城",
+      "stateLabel": "公开课程列表",
+      "appId": "miniprogram",
+      "stateId": "mini-shop",
+      "cardAspect": "mobile",
+      "edgeLabelOut": "进入已购学习",
+      "caption": "仅展示公开售卖课程，后台开启「商城隐藏」的指定用户课不会露出"
+    },
+    {
+      "id": "sl2",
+      "stepNum": 2,
+      "title": "学员学习首页",
+      "stateLabel": "已购课默认首页",
+      "appId": "miniprogram",
+      "stateId": "mini-home",
+      "cardAspect": "mobile",
+      "edgeLabelOut": "查看课程目录",
+      "caption": "置顶在学营期与待办打卡，按 80% 完播口径展示整体学习进度"
+    },
+    {
+      "id": "sl3",
+      "stepNum": 3,
+      "title": "课程详情",
+      "stateLabel": "章节目录展开态",
+      "appId": "miniprogram",
+      "stateId": "mini-course",
+      "cardAspect": "mobile",
+      "edgeLabelOut": "选择学习动作",
+      "caption": "自动定位「上次学到」，未到解锁日期的课节显示锁图标与倒计时"
+    }
+  ],
+  "decision": {
+    "id": "dec-student-action",
+    "title": "决策点：课中学习与互动",
+    "defaultBranchId": "watch-structured",
+    "branches": [
+      {
+        "id": "watch-structured",
+        "label": "看视频 + 结构化打卡（主路径）",
+        "steps": [
+          {
+            "id": "sl-b1-s4",
+            "stepNum": 4,
+            "title": "视频播放页",
+            "stateLabel": "防拖播放与跑马灯",
+            "appId": "miniprogram",
+            "stateId": "mini-player",
+            "cardAspect": "mobile",
+            "edgeLabelOut": "完播去做打卡",
+            "caption": "首次播放禁止快进未看区域，叠加学员姓名/手机号防录屏跑马灯"
+          },
+          {
+            "id": "sl-b1-s5",
+            "stepNum": 5,
+            "title": "单周任务详情",
+            "stateLabel": "结构化打卡详情",
+            "appId": "miniprogram",
+            "stateId": "mini-checkin",
+            "cardAspect": "mobile",
+            "edgeLabelOut": "发表实践日记",
+            "caption": "展示四步结构化指引、精选范例与助教点评，评论内置敏感词拦截"
+          },
+          {
+            "id": "sl-b1-s6",
+            "stepNum": 6,
+            "title": "发表日记页",
+            "stateLabel": "发表结构化日记",
+            "appId": "miniprogram",
+            "stateId": "mini-checkin-submit",
+            "cardAspect": "mobile",
+            "edgeLabelOut": "提交完成",
+            "caption": "分段填写实操复盘，支持选择「全班可见」或「仅管理员/助教可见」"
+          }
+        ]
+      },
+      {
+        "id": "free-and-wall",
+        "label": "自由书写打卡与动态墙",
+        "steps": [
+          {
+            "id": "sl-b2-s4",
+            "stepNum": 4,
+            "title": "单周任务详情",
+            "stateLabel": "自由书写打卡模式",
+            "appId": "miniprogram",
+            "stateId": "mini-checkin-free",
+            "cardAspect": "mobile",
+            "edgeLabelOut": "逛班级动态墙",
+            "caption": "无分段模板限制，适合营期感悟分享与轻松打卡"
+          },
+          {
+            "id": "sl-b2-s5",
+            "stepNum": 5,
+            "title": "班级打卡动态",
+            "stateLabel": "普通学员视角（无点评图标）",
+            "appId": "miniprogram",
+            "stateId": "mini-student-activity",
+            "cardAspect": "mobile",
+            "edgeLabelOut": "完成互动",
+            "caption": "普通学员自动隐藏助教胶囊与第 3 个点评图标，仅保留点赞与互评"
+          }
+        ]
+      },
+      {
+        "id": "share-and-legacy",
+        "label": "转发分享与旧版问答兼容",
+        "steps": [
+          {
+            "id": "sl-b3-s4",
+            "stepNum": 4,
+            "title": "课程分享",
+            "stateLabel": "微信分享底栏弹层",
+            "appId": "miniprogram",
+            "stateId": "mini-course-share",
+            "cardAspect": "mobile",
+            "edgeLabelOut": "老课问答入口",
+            "caption": "支持生成课程推广海报或直接转发给微信好友"
+          },
+          {
+            "id": "sl-b3-s5",
+            "stepNum": 5,
+            "title": "历史作业兼容",
+            "stateLabel": "旧版问答作业兼容页",
+            "appId": "miniprogram",
+            "stateId": "mini-legacy-hw",
+            "cardAspect": "mobile",
+            "edgeLabelOut": "返回学习",
+            "caption": "保留存量老课程问答/考试作业入口，升级不中断老学员进度"
+          }
+        ]
+      }
+    ]
+  },
+  "afterSteps": [
+    {
+      "id": "sl7",
+      "stepNum": 7,
+      "title": "个人中心",
+      "stateLabel": "我的课程与身份视角",
+      "appId": "miniprogram",
+      "stateId": "mini-mine",
+      "cardAspect": "mobile",
+      "caption": "查看我的课程有效期，演示模式支持一键切换「普通学员 / 授权助教」"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "v1-current-review",
+  "name": "V1.0 当前评审基线",
+  "description": "干净的工作方案，用于现场评审时直接点击画布改文案、隐藏控件或添加交互批注。",
+  "baselineVersion": "V1.0",
+  "createdAt": "2026-12-31T08:40:00.000Z",
+  "updatedAt": "2026-12-31T01:56:24.543Z"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "admin",
+    "name": "管理后台 · V1.0",
+    "shortName": "PC",
+    "badge": "PC",
+    "accent": "#e11d48",
+    "sourceDir": "大智慧后台融合版Demo",
+    "iframeUrl": "./demos/admin.html",
+    "defaultViewport": "pc",
+    "viewports": [
+      { "id": "pc", "label": "标准桌面 (1240×820)", "width": 1240, "height": 820, "frame": "browser" },
+      { "id": "pc-wide", "label": "宽屏评审 (1440×880)", "width": 1440, "height": 880, "frame": "browser" }
+    ],
+    "description": "课程运营管理后台 V1.0（含小鹅通上传流程优化、批量解锁排期、素材中心、打卡督学与助教点评）"
+  },
+  {
+    "id": "miniprogram",
+    "name": "用户端小程序 · V1.0",
+    "shortName": "小程序",
+    "badge": "Msite",
+    "accent": "#e11d48",
+    "sourceDir": "大智慧用户端小程序Demo",
+    "iframeUrl": "./demos/miniprogram.html",
+    "defaultViewport": "wx-phone",
+    "viewports": [
+      { "id": "wx-phone", "label": "小程序 (412×820)", "width": 412, "height": 820, "frame": "phone" },
+      { "id": "ios-15", "label": "iPhone (393×844)", "width": 393, "height": 844, "frame": "phone" }
+    ],
+    "description": "智慧学院用户端小程序 V1.0（学习首页、课程目录、防拖播放器、结构化打卡日记与同学广场）"
+  }
+]

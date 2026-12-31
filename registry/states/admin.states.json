@@ -1,0 +1,326 @@
+{
+  "appId": "admin",
+  "defaultStateId": "admin-course-dir",
+  "modules": [
+    {
+      "id": "course-ops",
+      "title": "课程管理与上传优化",
+      "pages": [
+        {
+          "id": "page-course-list",
+          "routeKey": "course-list",
+          "title": "课程列表",
+          "sourceFile": "大智慧后台融合版Demo/src/components/modules/CourseList.tsx",
+          "summary": "承接全量课程检索、状态筛选、排序调整、开新期复制、新建课程抽屉与渠道推广码。",
+          "states": [
+            {
+              "id": "admin-course-list",
+              "label": "默认列表态",
+              "tag": "基线",
+              "payload": { "activeRoute": "course-list", "managingCourseId": null, "openModal": null },
+              "rules": [
+                "顶部保留原有 4 列 Element 筛选栏，新增「指定用户/商城隐藏」状态标识。",
+                "每行操作区直达「章节管理」「复制开新期」「推广分享」三个高频入口。"
+              ],
+              "triggers": ["点击「新建课程」→ 打开右侧 778px 表单抽屉", "点击「章节管理」→ 进入课程目录与小鹅通优化工作台"]
+            },
+            {
+              "id": "admin-course-create",
+              "label": "新建课程抽屉",
+              "tag": "抽屉",
+              "payload": { "activeRoute": "course-list", "managingCourseId": null, "openModal": "create-course" },
+              "rules": [
+                "对齐小鹅通建课习惯：课程归属端、售卖权限（公开售卖/指定用户）、商城隐藏、有效期模式、定时上下架一屏配齐。",
+                "保存后可直接跳转「章节管理」继续挂载课时，减少来回翻页。"
+              ],
+              "triggers": ["提交「保存并去加课时」→ 自动跳转该课章节目录"]
+            },
+            {
+              "id": "admin-course-clone",
+              "label": "复制开新期弹窗",
+              "tag": "高频",
+              "payload": { "activeRoute": "course-list", "managingCourseId": null, "openModal": "clone-course" },
+              "rules": [
+                "一键复制原课程全部章节结构与课节关联，自动按新营期偏移解锁排期时间。",
+                "新课程默认置为「已下架/草稿」，避免误上架。"
+              ],
+              "triggers": ["确认复制 → 列表顶部生成新期次课程"]
+            },
+            {
+              "id": "admin-course-share",
+              "label": "推广分享弹窗",
+              "tag": "弹窗",
+              "payload": { "activeRoute": "course-list", "managingCourseId": null, "openModal": "share-course" },
+              "rules": [
+                "支持自定义渠道后缀生成二维码与小程序路径，用于社群/班主任发链接。"
+              ],
+              "triggers": ["修改渠道参数 → 实时更新推广链接与二维码说明"]
+            }
+          ]
+        },
+        {
+          "id": "page-course-dir",
+          "routeKey": "course-directory:catalog",
+          "title": "章节目录（上传优化核心）",
+          "sourceFile": "大智慧后台融合版Demo/src/components/modules/CourseDirectory.tsx",
+          "summary": "对标小鹅通改造的核心工作台：一站式批量添加课时、批量设置解锁排期、关联已有打卡、从历史课程复用课时。",
+          "states": [
+            {
+              "id": "admin-course-dir",
+              "label": "目录默认态",
+              "tag": "核心",
+              "payload": { "activeRoute": "course-list", "managingCourseId": "course-1", "courseDetailTab": "catalog", "openModal": null },
+              "rules": [
+                "进入章节管理后隐藏多标签栏，顶部切换为课程专属工作条（目录 / 学员 / 学情数据三 Tab）。",
+                "按「导学独立课节 + 章节分组 + 直播回放 + 作业打卡」展示，每节直观显示解锁时间、防拖策略与显示状态。"
+              ],
+              "triggers": ["点击「批量添加课时」→ 弹出一站式选素材与排期弹窗", "点击「批量设置解锁」→ 自动全选并打开排期弹窗"]
+            },
+            {
+              "id": "admin-dir-batch-add",
+              "label": "批量添加课时弹窗",
+              "tag": "优化重点",
+              "payload": { "activeRoute": "course-list", "managingCourseId": "course-1", "courseDetailTab": "catalog", "openModal": "batch-add" },
+              "rules": [
+                "从教学素材库一次勾选多条视频，支持自动清洗文件名作为课节标题、批量指定目标章节与递进解锁日期。",
+                "将原后台「逐条点开弹窗上传→逐条填标题→逐条设解锁」的 12 步/节压缩为一次性批量提交。"
+              ],
+              "triggers": ["勾选素材 → 预览草稿列表 → 点击「确认批量添加」直接写入目录"]
+            },
+            {
+              "id": "admin-dir-batch-unlock",
+              "label": "批量解锁排期弹窗",
+              "tag": "优化重点",
+              "payload": { "activeRoute": "course-list", "managingCourseId": "course-1", "courseDetailTab": "catalog", "openModal": "batch-unlock" },
+              "rules": [
+                "支持「统一时间」「按天递增」「按周排期（跳过周末）」三种规则自动计算全部已选课节解锁时间。",
+                "草稿模式下先预览再统一保存，点击取消完整回滚不污染目录。"
+              ],
+              "triggers": ["生成预览排期 → 应用到草稿 → 点击顶部「保存批量设置」生效"]
+            },
+            {
+              "id": "admin-dir-link-checkin",
+              "label": "关联已有打卡弹窗",
+              "tag": "小鹅通对齐",
+              "payload": { "activeRoute": "course-list", "managingCourseId": "course-1", "courseDetailTab": "catalog", "openModal": "link-checkin" },
+              "rules": [
+                "直接复用打卡管理中已建好的打卡活动与周作业，自动挂载至课程底部「作业打卡」章。",
+                "避免班主任在课程目录与打卡后台两处重复建任务。"
+              ],
+              "triggers": ["勾选打卡活动 → 确认关联 → 自动同步到学员端目录"]
+            },
+            {
+              "id": "admin-dir-edit-lesson",
+              "label": "单课节编辑抽屉",
+              "tag": "抽屉",
+              "payload": { "activeRoute": "course-list", "managingCourseId": "course-1", "courseDetailTab": "catalog", "openModal": "edit-lesson" },
+              "rules": [
+                "支持单独覆写防拖进度条、禁止倍速、1080P、防录屏跑马灯、视频贴片图与试看开关。",
+                "默认继承课程级防盗设置，覆写后明确标记来源。"
+              ],
+              "triggers": ["调整防盗选项 → 保存后实时反映到列表徽标"]
+            },
+            {
+              "id": "admin-dir-import-course",
+              "label": "跨课程复用课时弹窗",
+              "tag": "提效",
+              "payload": { "activeRoute": "course-list", "managingCourseId": "course-1", "courseDetailTab": "catalog", "openModal": "import-course" },
+              "rules": [
+                "从历史期次课程中勾选指定课节一键导入当前课程，免重复绑定素材。"
+              ],
+              "triggers": ["选择来源课程 → 勾选课节 → 确认导入"]
+            }
+          ]
+        },
+        {
+          "id": "page-course-users",
+          "routeKey": "course-directory:users",
+          "title": "课程内学员与数据",
+          "sourceFile": "大智慧后台融合版Demo/src/components/modules/CourseUsersPanel.tsx",
+          "summary": "单课程维度的学员开课名单、有效期延长、学习完课率与课时打卡统计。",
+          "states": [
+            {
+              "id": "admin-course-users",
+              "label": "课程学员名单",
+              "tag": "运营",
+              "payload": { "activeRoute": "course-list", "managingCourseId": "course-1", "courseDetailTab": "users", "openModal": null },
+              "rules": [
+                "展示本课所有已开通与待认领学员，支持批量延长有效期、锁定/解锁权限。"
+              ],
+              "triggers": ["勾选学员 → 批量延期 / 导出名单"]
+            },
+            {
+              "id": "admin-course-analytics",
+              "label": "单课学情数据",
+              "tag": "数据",
+              "payload": { "activeRoute": "course-list", "managingCourseId": "course-1", "courseDetailTab": "analytics", "openModal": null },
+              "rules": [
+                "按 5 分钟到课标准与 80% 完课标准统计各节完播与打卡提交率。"
+              ],
+              "triggers": ["点击「导出报表」→ 写入右上角异步下载中心"]
+            }
+          ]
+        },
+        {
+          "id": "page-materials",
+          "routeKey": "teaching-materials",
+          "title": "教学素材中心",
+          "sourceFile": "大智慧后台融合版Demo/src/components/modules/MaterialCenter.tsx",
+          "summary": "视频/图片两级分组管理、批量多文件上传队列、引用关系查验与防误删拦截。",
+          "states": [
+            {
+              "id": "admin-materials",
+              "label": "视频素材库默认态",
+              "tag": "基线",
+              "payload": { "activeRoute": "teaching-materials", "managingCourseId": null, "activeSubTab": "video", "openModal": null },
+              "rules": [
+                "左侧支持两级目录树（如 亲子课 → 一阶段/二阶段），顶部展示存储空间配额。",
+                "删除被引用的视频时自动拦截并列出引用课程清单，防止误删导致线上黑屏。"
+              ],
+              "triggers": ["点击「上传视频」→ 打开批量队列弹窗", "点击「引用查看」→ 核查已挂课程"]
+            },
+            {
+              "id": "admin-materials-upload",
+              "label": "批量上传视频队列弹窗",
+              "tag": "优化重点",
+              "payload": { "activeRoute": "teaching-materials", "managingCourseId": null, "activeSubTab": "video", "openModal": "upload-video" },
+              "rules": [
+                "对齐小鹅通批量上传体验：单次队列最多 100 个文件 / 5GB，支持指定目标分组、暂停/继续与转码完成入库。"
+              ],
+              "triggers": ["点击「开始上传」→ 演示进度推进与转码入库"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "checkin-ta",
+      "title": "打卡督学与助教点评",
+      "pages": [
+        {
+          "id": "page-checkin",
+          "routeKey": "checkin-manage",
+          "title": "打卡活动与作业点评",
+          "sourceFile": "大智慧后台融合版Demo/src/components/modules/CheckinModule.tsx",
+          "summary": "打卡任务配置、结构化作业模板、敏感词拦截审核、分组助教管理与手机端助教点评模拟。",
+          "states": [
+            {
+              "id": "admin-checkin-tasks",
+              "label": "打卡任务列表",
+              "tag": "基线",
+              "payload": { "activeRoute": "checkin-manage", "managingCourseId": null, "openModal": "tab-tasks" },
+              "rules": [
+                "按活动切换查看各周打卡任务，直观展示已提交数与待点评数。"
+              ],
+              "triggers": ["点击「新建打卡任务」→ 打开结构化表单抽屉"]
+            },
+            {
+              "id": "admin-checkin-create-task",
+              "label": "新建结构化打卡抽屉",
+              "tag": "抽屉",
+              "payload": { "activeRoute": "checkin-manage", "managingCourseId": null, "openModal": "create-assignment" },
+              "rules": [
+                "支持「结构化分段填写（①原来互动/②这次改变/③孩子回应/④我的复盘）」与「自由书写」两种模式。",
+                "默认勾选「自动挂载至关联课程底部章节」，打通教务配置。"
+              ],
+              "triggers": ["保存任务 → 自动同步到学员端小程序与 App"]
+            },
+            {
+              "id": "admin-checkin-submissions",
+              "label": "作业点评与审核列表",
+              "tag": "高频",
+              "payload": { "activeRoute": "checkin-manage", "managingCourseId": null, "openModal": "tab-submissions" },
+              "rules": [
+                "支持按「只看我负责的学员」「待点评」「敏感词拦截/举报」快捷筛选，支持一键精选置顶与违规隐藏。"
+              ],
+              "triggers": ["点击「手机端点评分身」→ 预览助教微信端点评交互"]
+            },
+            {
+              "id": "admin-checkin-mobile-ta",
+              "label": "助教手机端点评模拟",
+              "tag": "跨端预览",
+              "payload": { "activeRoute": "checkin-manage", "managingCourseId": null, "openModal": "mobile-ta-preview" },
+              "rules": [
+                "班主任与助教平时多在手机上点评作业，提供内嵌手机模拟器直接演示语音/快捷评语与星级打分。"
+              ],
+              "triggers": ["在手机框中提交点评 → 实时回写后台列表状态"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "student-order",
+      "title": "学员开课、订单与数据",
+      "pages": [
+        {
+          "id": "page-students",
+          "routeKey": "user-list",
+          "title": "学员列表与预授权赠课",
+          "sourceFile": "大智慧后台融合版Demo/src/components/modules/StudentModule.tsx",
+          "summary": "批量手机号开课（未注册自动生成预授权待认领）、停课锁权与学员详情查看。",
+          "states": [
+            {
+              "id": "admin-students",
+              "label": "全部学员列表",
+              "tag": "基线",
+              "payload": { "activeRoute": "user-list", "managingCourseId": null, "activeSubTab": "all-students", "openModal": null },
+              "rules": [
+                "顶部区分「全部学员」与「待认领预授权」，方便班主任跟进线下付款未登录学员。"
+              ],
+              "triggers": ["点击「批量赠课/开课」→ 打开手机号批量录入弹窗"]
+            },
+            {
+              "id": "admin-students-gift",
+              "label": "批量手机号开课弹窗",
+              "tag": "高频",
+              "payload": { "activeRoute": "user-list", "managingCourseId": null, "openModal": "gift-course" },
+              "rules": [
+                "粘贴多个手机号自动校验格式并去重；已注册直接开通，未注册进入预授权池，学员登录后自动到账。"
+              ],
+              "triggers": ["确认开通 → 统计新预授权与已更新数量"]
+            }
+          ]
+        },
+        {
+          "id": "page-orders",
+          "routeKey": "order-detail",
+          "title": "订单明细与退款",
+          "sourceFile": "大智慧后台融合版Demo/src/components/modules/OrderModule.tsx",
+          "summary": "订单检索、全额/部分退款操作以及退款后课程权限自动回收联动。",
+          "states": [
+            {
+              "id": "admin-orders",
+              "label": "订单明细列表",
+              "tag": "基线",
+              "payload": { "activeRoute": "order-detail", "managingCourseId": null, "openModal": null },
+              "rules": [
+                "执行全额退款后自动回收该订单关联课程权限，并记入操作审计日志。"
+              ],
+              "triggers": ["点击「退款」→ 触发权限回收联动演示"]
+            }
+          ]
+        },
+        {
+          "id": "page-course-data",
+          "routeKey": "course-data",
+          "title": "全域课程数据中心",
+          "sourceFile": "大智慧后台融合版Demo/src/components/modules/CourseDataHub.tsx",
+          "summary": "跨课程总览到课率、完课率与打卡参与情况。",
+          "states": [
+            {
+              "id": "admin-course-data",
+              "label": "数据总览",
+              "tag": "数据",
+              "payload": { "activeRoute": "course-data", "managingCourseId": null, "openModal": null },
+              "rules": [
+                "集中查看各营期课程完播、到课与作业完成趋势。"
+              ],
+              "triggers": ["切换课程维度查看对应学情面板"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

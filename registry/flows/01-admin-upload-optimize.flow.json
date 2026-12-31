@@ -1,0 +1,147 @@
+{
+  "id": "admin-upload-optimize",
+  "title": "小鹅通上传流程优化主链路 (PC)",
+  "parentTitle": "管理后台 · 课程上新",
+  "date": "2026.12.31",
+  "appId": "admin",
+  "cardAspect": "pc",
+  "subtitle": "从教学素材入库、新建课程、批量挂课/克隆/复用、排期解锁到关联打卡的完整上新链路",
+  "steps": [
+    {
+      "id": "u1",
+      "stepNum": 1,
+      "title": "教学素材中心",
+      "stateLabel": "视频素材库默认态",
+      "appId": "admin",
+      "stateId": "admin-materials",
+      "edgeLabelOut": "批量上传视频",
+      "caption": "左侧两级目录树管理营期视频，删除被引用的视频时自动拦截提示"
+    },
+    {
+      "id": "u2",
+      "stepNum": 2,
+      "title": "教学素材中心",
+      "stateLabel": "批量上传视频队列",
+      "appId": "admin",
+      "stateId": "admin-materials-upload",
+      "edgeLabelOut": "去建课配置",
+      "caption": "单次队列支持多文件上传并指定目标分组，替代逐节单独上传"
+    },
+    {
+      "id": "u3",
+      "stepNum": 3,
+      "title": "课程列表",
+      "stateLabel": "新建课程抽屉",
+      "appId": "admin",
+      "stateId": "admin-course-create",
+      "edgeLabelOut": "选择上新方式",
+      "caption": "右侧 778px 抽屉一屏配齐归属端、指定用户权限、商城隐藏与防盗默认项"
+    }
+  ],
+  "decision": {
+    "id": "dec-upload-mode",
+    "title": "决策点：选择上新方式",
+    "defaultBranchId": "batch-new",
+    "branches": [
+      {
+        "id": "batch-new",
+        "label": "批量挂载新素材（推荐）",
+        "steps": [
+          {
+            "id": "u-b1-s4",
+            "stepNum": 4,
+            "title": "章节目录",
+            "stateLabel": "批量添加课时弹窗",
+            "appId": "admin",
+            "stateId": "admin-dir-batch-add",
+            "edgeLabelOut": "批量写入目录",
+            "caption": "勾选素材自动清洗课节名并指定目标章节，12 步/节压缩为 1 次提交"
+          },
+          {
+            "id": "u-b1-s5",
+            "stepNum": 5,
+            "title": "章节目录",
+            "stateLabel": "批量解锁排期弹窗",
+            "appId": "admin",
+            "stateId": "admin-dir-batch-unlock",
+            "edgeLabelOut": "确认排期草稿",
+            "caption": "按天/按周（跳过周末）自动推算解锁时间，草稿预览确认后统一生效"
+          }
+        ]
+      },
+      {
+        "id": "clone-term",
+        "label": "复制老课开新期",
+        "steps": [
+          {
+            "id": "u-b2-s4",
+            "stepNum": 4,
+            "title": "课程列表",
+            "stateLabel": "复制开新期弹窗",
+            "appId": "admin",
+            "stateId": "admin-course-clone",
+            "edgeLabelOut": "自动顺延排期",
+            "caption": "整课克隆章节结构与素材绑定，按新开营日期自动顺延全部解锁时间"
+          },
+          {
+            "id": "u-b2-s5",
+            "stepNum": 5,
+            "title": "章节目录",
+            "stateLabel": "单课节编辑抽屉",
+            "appId": "admin",
+            "stateId": "admin-dir-edit-lesson",
+            "edgeLabelOut": "微调完成",
+            "caption": "仅对个别试看课或特殊防盗课节做局部覆写，默认继承全局配置"
+          }
+        ]
+      },
+      {
+        "id": "import-partial",
+        "label": "跨课程挑选导入",
+        "steps": [
+          {
+            "id": "u-b3-s4",
+            "stepNum": 4,
+            "title": "章节目录",
+            "stateLabel": "跨课程复用课时弹窗",
+            "appId": "admin",
+            "stateId": "admin-dir-import-course",
+            "edgeLabelOut": "导入至章节",
+            "caption": "从历史课程按需勾选部分课节导入当前专题课，免重复绑定视频"
+          },
+          {
+            "id": "u-b3-s5",
+            "stepNum": 5,
+            "title": "章节目录",
+            "stateLabel": "批量解锁排期弹窗",
+            "appId": "admin",
+            "stateId": "admin-dir-batch-unlock",
+            "edgeLabelOut": "统一重排解锁",
+            "caption": "对新导入的组合课节统一重新排定解锁时间"
+          }
+        ]
+      }
+    ]
+  },
+  "afterSteps": [
+    {
+      "id": "u6",
+      "stepNum": 6,
+      "title": "章节目录",
+      "stateLabel": "目录默认态总览",
+      "appId": "admin",
+      "stateId": "admin-course-dir",
+      "edgeLabelOut": "关联周打卡",
+      "caption": "确认导学课、章节顺序、解锁时间与防盗徽标无误"
+    },
+    {
+      "id": "u7",
+      "stepNum": 7,
+      "title": "章节目录",
+      "stateLabel": "关联已有打卡弹窗",
+      "appId": "admin",
+      "stateId": "admin-dir-link-checkin",
+      "caption": "勾选打卡管理中已建活动，自动挂载至课程底部「作业打卡」章"
+    }
+  ]
+}
